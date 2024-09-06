@@ -74,12 +74,19 @@ public class MessageData {
     public int compare(final MessageData rightData) {
         int scoreLeft = getScore();
         int scoreRight = rightData.getScore();
-        if (scoreLeft < scoreRight) {
-            return -1;
-        } else if (scoreLeft == scoreRight) {
-            return 0;
-        } else if (scoreLeft > scoreRight) {
+        if(this.isBookmarked() && rightData.isBookmarked() || !this.isBookmarked() && !rightData.isBookmarked()){
+            if (scoreLeft < scoreRight) {
+                return -1;
+            } else if (scoreLeft == scoreRight) {
+                return 0;
+            } else if (scoreLeft > scoreRight) {
+                return 1;
+            }
+        } else if (this.isBookmarked() && !rightData.isBookmarked()){
             return 1;
+        }else
+        {
+            return -1;
         }
         throw new AssertionError("Case not covered in comparision");
     }

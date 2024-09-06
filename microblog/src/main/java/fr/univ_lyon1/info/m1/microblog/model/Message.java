@@ -7,6 +7,7 @@ import java.util.Date;
  */
 public class Message {
     private String content;
+    private Date date_message;
 
     public String getContent() {
         return content;
@@ -16,7 +17,10 @@ public class Message {
      * Build a Message object from it's (String) content.
      */
     public Message(final String content) {
+
         this.content = content;
+        date_message = new Date();
     }
 
+    public Date Getdate(){return date_message;}
 }

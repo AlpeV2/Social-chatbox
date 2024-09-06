@@ -1,11 +1,12 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
-
+import java.util.Date;
 import java.text.SimpleDateFormat;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map.Entry;
+
 
 import fr.univ_lyon1.info.m1.microblog.model.BookmarkScoring;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
@@ -211,7 +212,15 @@ public class JfxView {
         msgBox.getChildren().add(label);
 
 
-        final Label score = new Label("Score: " + d.getScore());
+        Date heure_actuelle = m.Getdate();
+        SimpleDateFormat format = new SimpleDateFormat("dd-MM-yyyy");
+        String format_date = format.format(heure_actuelle);
+
+        final Label date = new Label("Date : " + format_date);
+        date.setTextFill(Color.LIGHTGRAY);
+        msgBox.getChildren().add(date);
+
+        final Label score = new Label("Score : " + d.getScore());
         score.setTextFill(Color.LIGHTGRAY);
         msgBox.getChildren().add(score);
 
