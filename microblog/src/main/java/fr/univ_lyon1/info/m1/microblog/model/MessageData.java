@@ -11,7 +11,16 @@ public class MessageData {
      * Represents the data associated with a message.
      */
     private boolean isBookmarked = false;
+
+    /**
+     * Represents the score of the message.
+     */
     private int score = -1;
+
+    /**
+     * Represents the words.
+     *
+     */
     private Set<String> words = new HashSet<>();
 
     /**
@@ -70,11 +79,14 @@ public class MessageData {
 
     /**
      * Compare two Messages metadata. Suitable for sorting.
+     *
+     * @param rightData the message
+     * @return the result of compare
      */
     public int compare(final MessageData rightData) {
         int scoreLeft = getScore();
         int scoreRight = rightData.getScore();
-        if(this.isBookmarked() && rightData.isBookmarked() || !this.isBookmarked() && !rightData.isBookmarked()){
+        if (this.isBookmarked() == rightData.isBookmarked()) {
             if (scoreLeft < scoreRight) {
                 return -1;
             } else if (scoreLeft == scoreRight) {
@@ -82,10 +94,9 @@ public class MessageData {
             } else if (scoreLeft > scoreRight) {
                 return 1;
             }
-        } else if (this.isBookmarked() && !rightData.isBookmarked()){
+        } else if (this.isBookmarked() && !rightData.isBookmarked()) {
             return 1;
-        }else
-        {
+        } else {
             return -1;
         }
         throw new AssertionError("Case not covered in comparision");

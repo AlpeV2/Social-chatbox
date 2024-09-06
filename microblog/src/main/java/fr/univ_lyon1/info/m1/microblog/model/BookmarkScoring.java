@@ -10,7 +10,9 @@ import java.util.Set;
  */
 public class BookmarkScoring {
 
-    /** Compute the score for all messages in messagesData. */
+    /** Compute the score for all messages in messagesData.
+     * @param messagesData The message
+     * */
     public void computeScores(final Map<Message, MessageData> messagesData) {
         Set<Message> messages = messagesData.keySet();
         Set<String> bookmarkedWords = new HashSet<>();
@@ -19,7 +21,7 @@ public class BookmarkScoring {
             MessageData d = messagesData.get(m);
             String[] w = m.getContent().toLowerCase().split("[^\\p{Alpha}]+");
             Set<String> words = new HashSet<>();
-            words.addAll(Arrays.asList(w)); // For some reason, Set.of refuses duplicates
+            words.addAll(Arrays.asList(w));
             d.setWords(words);
             if (d.isBookmarked()) {
                 bookmarkedWords.addAll(words);

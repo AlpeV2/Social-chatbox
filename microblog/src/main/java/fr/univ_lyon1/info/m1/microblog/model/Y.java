@@ -10,13 +10,32 @@ import fr.univ_lyon1.info.m1.microblog.view.JfxView;
  * Toplevel class for the Y microbloging application's model.
  */
 public class Y {
+    /**
+     * The list of users.
+     *
+     */
     private List<User> users = new ArrayList<>();
+
+    /**
+     *  Represents the view.
+     *
+     */
     private JfxView view;
+
+    /**
+     *
+     * Set the view.
+     * @param view the view
+     */
     public void setView(final JfxView view) {
         this.view = view;
     }
 
-    /** Create a user and add it to the user's registry. */
+    /** Create a user and add it to the user's registry.
+     * @param id the user id
+     *
+     * @return u the new User
+     * */
     public User createUser(final String id) {
         User u = new User(id);
         users.add(u);
@@ -25,6 +44,7 @@ public class Y {
 
     /**
      * Create an example set of users and messages, for testing.
+     * @param v the view
      */
     public void createExampleMessages(final JfxView v) {
         User foo = createUser("foo");
@@ -40,13 +60,19 @@ public class Y {
         add(new Message("Hello hello, world world world."));
     }
 
-    /** Get the users in the registry. */
+    /** Get the users in the registry.
+     *
+     *
+     * @return the users
+     * */
     public Collection<User> getUsers() {
         return users;
     }
 
 
-    /** Post a message. */
+    /** Post a message.
+     * @param message the message
+     * */
     public void add(final Message message) {
         view.addMessage(message);
     }

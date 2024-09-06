@@ -13,7 +13,6 @@ import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -30,16 +29,47 @@ import javafx.stage.Stage;
 /**
  * Main class of the View (GUI) of the application.
  */
-public class JfxView {
+public final class JfxView {
+
+    /**
+     *  Represents the model of the BOX.
+     */
     private Y model;
+
+    /**
+     *  Represents the message of the users.
+     */
     private HBox users;
 
     /**
-     * Main view of the application.
+     *  Represents the message numbers of the message.
      */
-        // TODO: style error in the following line. Check that checkstyle finds it, and then fix it.
-        public JfxView(final Y y, final Stage stage,
-                       final int width, final int height){
+    private final int box = 10;
+
+    /**
+     *  Set the min for the width.
+     */
+    private final int minwidth = 300;
+
+    /**
+     *  Set the width for the box write.
+     */
+    private final int widthwrite = 150;
+
+    /**
+     *  Set the lenght for the box write.
+     */
+    private final int lenghtwrite = 200;
+
+    /**
+     * Main view of the application.
+     *
+     * @param  y the site
+     * @param  stage the stage
+     * @param width set the widht
+     * @param height set the height
+     */
+        public JfxView(final Y y, final Stage stage, final int width, final int height) {
         stage.setTitle("Y Microblogging");
 
         this.model = y;
@@ -49,7 +79,7 @@ public class JfxView {
         // final Pane search = createSearchWidget();
         // root.getChildren().add(search);
 
-        users = new HBox(10);
+        users = new HBox(box);
         root.getChildren().add(users);
 
         createUsersPanes();
@@ -61,19 +91,18 @@ public class JfxView {
     }
 
     /**
-     * Create the pane containing all user's, from the users' registry contained in the model.
+     * Create the pane containing all user's.
      */
     public void createUsersPanes() {
         users.getChildren().clear();
         for (User u : model.getUsers()) {
             ScrollPane p = new ScrollPane();
             VBox userBox = new VBox();
-            p.setMinWidth(300);
+            p.setMinWidth(minwidth);
             p.setContent(userBox);
             users.getChildren().add(p);
 
             VBox userMsgBox = new VBox();
-            
             Label userID = new Label(u.getId());
 
             Pane textBox = createInputWidget(u);
@@ -83,6 +112,7 @@ public class JfxView {
 
     /**
      * Add message m to all users.
+     * @param m The message of the user
      */
     public void addMessage(final Message m) {
         for (Node u : users.getChildren()) {
@@ -121,9 +151,11 @@ public class JfxView {
     /**
      * Get a clean list of messages and the associated metadata from the GUI.
      *
-     * TODO: never, ever do that. This is the opposite of what a good programmer
      * would do: information is stored directly in the GUI. This method must be
      * deleted before the final version (using a proper MVC).
+     *
+     * @param user represets the user
+     * @return the message
      */
     LinkedHashMap<Message, MessageData> getMessageList(final User user) {
         LinkedHashMap<Message, MessageData> l = new LinkedHashMap<>();
@@ -176,6 +208,10 @@ public class JfxView {
         }
     }
 
+    /**
+     * Define the message style.
+     *
+     */
     static final String MSG_STYLE = "-fx-background-color: white; "
             + "-fx-border-color: black; -fx-border-width: 1;"
             + "-fx-border-radius: 10px;"
@@ -212,11 +248,11 @@ public class JfxView {
         msgBox.getChildren().add(label);
 
 
-        Date heure_actuelle = m.Getdate();
+        Date heure = m.getDate();
         SimpleDateFormat format = new SimpleDateFormat("dd-MM-yyyy");
-        String format_date = format.format(heure_actuelle);
+        String dateformat = format.format(heure);
 
-        final Label date = new Label("Date : " + format_date);
+        final Label date = new Label("Date : " + dateformat);
         date.setTextFill(Color.LIGHTGRAY);
         msgBox.getChildren().add(date);
 
@@ -231,7 +267,7 @@ public class JfxView {
     private Pane createInputWidget(final User u) {
         final Pane input = new HBox();
         TextArea t = new TextArea();
-        t.setMaxSize(200, 150);
+        t.setMaxSize(lenghtwrite, widthwrite);
         t.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER && e.isControlDown()) {
                 publish(t, u);

@@ -4,6 +4,9 @@ package fr.univ_lyon1.info.m1.microblog.model;
  * User of the application.
  */
 public class User {
+    /**
+     * The id.
+     */
     private String id;
 
     @Override
@@ -41,10 +44,18 @@ public class User {
         this.id = id;
     }
 
+    /**
+     * The get of id.
+     * @return the id
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * The set of id.
+     * @param id the id of user
+     */
     public void setId(final String id) {
         this.id = id;
     }

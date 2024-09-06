@@ -6,21 +6,40 @@ import java.util.Date;
  * Message and its own data.
  */
 public class Message {
+    /**
+     * Represent the content of the message.
+     *
+     */
     private String content;
-    private Date date_message;
 
+    /**
+     *  Represent the date of the message.
+     */
+    private Date date;
+
+    /**
+     * Get the content of the message.
+     * @return the content
+     */
     public String getContent() {
         return content;
     }
 
     /**
      * Build a Message object from it's (String) content.
+     * @param content the content of the message
      */
     public Message(final String content) {
 
         this.content = content;
-        date_message = new Date();
+        date = new Date();
     }
 
-    public Date Getdate(){return date_message;}
+    /**
+     * Return the date.
+     * @return the date
+     */
+    public Date getDate() {
+        return date;
+    }
 }
