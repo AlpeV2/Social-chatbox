@@ -16,7 +16,7 @@ public class BookmarkScoring {
     public void computeScores(final Map<Message, MessageData> messagesData) {
         Set<Message> messages = messagesData.keySet();
         Set<String> bookmarkedWords = new HashSet<>();
-
+        
         messages.forEach((Message m) -> {
             MessageData d = messagesData.get(m);
             String[] w = m.getContent().toLowerCase().split("[^\\p{Alpha}]+");
