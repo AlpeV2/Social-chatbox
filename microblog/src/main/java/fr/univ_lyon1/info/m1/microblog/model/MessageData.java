@@ -35,10 +35,10 @@ public class MessageData {
     /**
      * Sets the set of words associated with the message.
      *
-     * @param words the set of words
+     * @param word the set of words
      */
-    public void setWords(final Set<String> words) {
-        this.words = words;
+    public void setWords(final Set<String> word) {
+        this.words = word;
     }
 
     /**
@@ -53,10 +53,10 @@ public class MessageData {
     /**
      * Sets the score of the message.
      *
-     * @param score the score
+     * @param scores the score
      */
-    public void setScore(final int score) {
-        this.score = score;
+    public void setScore(final int scores) {
+        this.score = scores;
     }
 
     /**

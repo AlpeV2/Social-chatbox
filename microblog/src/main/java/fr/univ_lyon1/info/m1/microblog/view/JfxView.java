@@ -32,44 +32,45 @@ import javafx.stage.Stage;
 public final class JfxView {
 
     /**
-     *  Represents the model of the BOX.
+     * Represents the model of the BOX.
      */
     private Y model;
 
     /**
-     *  Represents the message of the users.
+     * Represents the message of the users.
      */
     private HBox users;
 
     /**
-     *  Represents the message numbers of the message.
+     * Represents the message numbers of the message.
      */
     private final int box = 10;
 
     /**
-     *  Set the min for the width.
+     * Set the min for the width.
      */
     private final int minwidth = 300;
 
     /**
-     *  Set the width for the box write.
+     * Set the width for the box write.
      */
     private final int widthwrite = 150;
 
     /**
-     *  Set the lenght for the box write.
+     * Set the lenght for the box write.
      */
     private final int lenghtwrite = 200;
 
     /**
      * Main view of the application.
      *
-     * @param  y the site
-     * @param  stage the stage
-     * @param width set the widht
+     * @param y      the site
+     * @param stage  the stage
+     * @param width  set the widht
      * @param height set the height
      */
-        public JfxView(final Y y, final Stage stage, final int width, final int height) {
+    public JfxView(final Y y, final Stage stage, final int width,
+                   final int height) {
         stage.setTitle("Y Microblogging");
 
         this.model = y;
@@ -112,6 +113,7 @@ public final class JfxView {
 
     /**
      * Add message m to all users.
+     *
      * @param m The message of the user
      */
     public void addMessage(final Message m) {
@@ -142,15 +144,17 @@ public final class JfxView {
                     content = ((Label) n).getText();
                 }
             }
-            if (content.equals(m.getContent()) && userID.getText().equals(user.getId())) {
+            if (content.equals(m.getContent()) && userID.getText()
+                    .equals(user.getId())) {
                 bookBtn.setText("⭐");
             }
         }
         sortMessages();
     }
+
     /**
      * Get a clean list of messages and the associated metadata from the GUI.
-     *
+     * <p>
      * would do: information is stored directly in the GUI. This method must be
      * deleted before the final version (using a proper MVC).
      *
@@ -189,7 +193,8 @@ public final class JfxView {
         return l;
     }
 
-    void setMessageList(final LinkedHashMap<Message, MessageData> messagesData, final User user) {
+    void setMessageList(final LinkedHashMap<Message, MessageData> messagesData,
+                        final User user) {
         for (Node u : users.getChildren()) {
             ScrollPane scroll = (ScrollPane) u;
             VBox userBox = (VBox) scroll.getContent();
@@ -210,19 +215,14 @@ public final class JfxView {
 
     /**
      * Define the message style.
-     *
      */
     static final String MSG_STYLE = "-fx-background-color: white; "
             + "-fx-border-color: black; -fx-border-width: 1;"
-            + "-fx-border-radius: 10px;"
-            + "-fx-background-radius: 10px;"
-            + "-fx-padding: 8px; "
-            + "-fx-margin: 5px; ";
+            + "-fx-border-radius: 10px;" + "-fx-background-radius: 10px;"
+            + "-fx-padding: 8px; " + "-fx-margin: 5px; ";
 
 
-    private VBox createMessageWidget(
-            final Message m,
-            final MessageData d) {
+    private VBox createMessageWidget(final Message m, final MessageData d) {
         VBox msgBox = new VBox();
 
         String bookmarkText;
@@ -291,16 +291,15 @@ public final class JfxView {
         for (User u : model.getUsers()) {
             LinkedHashMap<Message, MessageData> messageList = getMessageList(u);
             new BookmarkScoring().computeScores(messageList);
-            LinkedHashMap<Message, MessageData> sortedMessageList = new LinkedHashMap<>();
-            messageList.entrySet()
-                    .stream()
-                    .sorted(Collections.reverseOrder((Entry<Message, MessageData> left,
-                            Entry<Message, MessageData> right) -> {
+            LinkedHashMap<Message, MessageData> sortedMessageList =
+                    new LinkedHashMap<>();
+            messageList.entrySet().stream().sorted(Collections.reverseOrder(
+                    (Entry<Message, MessageData> left,
+                     Entry<Message, MessageData> right) -> {
                         return left.getValue().compare(right.getValue());
-                    }))
-                    .forEach((Entry<Message, MessageData> e) -> {
-                        sortedMessageList.put(e.getKey(), e.getValue());
-                    });
+                    })).forEach((Entry<Message, MessageData> e) -> {
+                sortedMessageList.put(e.getKey(), e.getValue());
+            });
             setMessageList(sortedMessageList, u);
         }
     }

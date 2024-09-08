@@ -25,10 +25,10 @@ public class Y {
     /**
      *
      * Set the view.
-     * @param view the view
+     * @param viewe the view
      */
-    public void setView(final JfxView view) {
-        this.view = view;
+    public void setView(final JfxView viewe) {
+        this.view = viewe;
     }
 
     /** Create a user and add it to the user's registry.

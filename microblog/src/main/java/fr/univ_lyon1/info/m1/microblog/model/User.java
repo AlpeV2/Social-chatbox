@@ -38,14 +38,16 @@ public class User {
 
     /**
      * Default constructor for User.
-     * @param id must be a unique identifier.
+     *
+     * @param ide must be a unique identifier.
      */
-    public User(final String id) {
-        this.id = id;
+    public User(final String ide) {
+        this.id = ide;
     }
 
     /**
      * The get of id.
+     *
      * @return the id
      */
     public String getId() {
@@ -54,9 +56,10 @@ public class User {
 
     /**
      * The set of id.
-     * @param id the id of user
+     *
+     * @param ide the id of user
      */
-    public void setId(final String id) {
-        this.id = id;
+    public void setId(final String ide) {
+        this.id = ide;
     }
 }

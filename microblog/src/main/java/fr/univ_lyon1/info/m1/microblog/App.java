@@ -10,15 +10,6 @@ import javafx.stage.Stage;
  * Main class for the application (structure imposed by JavaFX).
  */
 public class App extends Application {
-    /**
-     *  Represents the widht of the appli.
-     */
-    private int width = 600;
-
-    /**
-     *  Represent the height.
-     */
-    private int height = 600;
 
     /**
      * With javafx, start() is called when the application is launched.
@@ -26,6 +17,9 @@ public class App extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
         final Y y = new Y();
+        final int width = 600;
+        final int height = 600;
+
         JfxView v = new JfxView(y, stage, width, height);
         v.addMessage(new Message("Hello"));
         y.createExampleMessages(v);
@@ -37,6 +31,7 @@ public class App extends Application {
     /**
      * A main method in case the user launches the application using
      * App as the main class.
+     *
      * @param args Tableau
      */
     public static void main(final String[] args) {
