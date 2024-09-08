@@ -8,17 +8,17 @@ import java.util.Date;
 public class Message {
     /**
      * Represent the content of the message.
-     *
      */
     private String content;
 
     /**
-     *  Represent the date of the message.
+     * Represent the date of the message.
      */
     private Date date;
 
     /**
      * Get the content of the message.
+     *
      * @return the content
      */
     public String getContent() {
@@ -27,16 +27,18 @@ public class Message {
 
     /**
      * Build a Message object from it's (String) content.
-     * @param content the content of the message
+     *
+     * @param test the content of the message
      */
-    public Message(final String content) {
+    public Message(final String test) {
 
-        this.content = content;
+        this.content = test;
         date = new Date();
     }
 
     /**
      * Return the date.
+     *
      * @return the date
      */
     public Date getDate() {
