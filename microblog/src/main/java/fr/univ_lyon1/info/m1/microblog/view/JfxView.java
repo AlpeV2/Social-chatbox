@@ -286,6 +286,7 @@ public final class JfxView {
     private void publish(final TextArea t, final User u) {
         addMessage(new Message(t.getText()));
     }
+    //test
 
     private void sortMessages() {
         for (User u : model.getUsers()) {
