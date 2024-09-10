@@ -12,7 +12,8 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     /**
-     * 
+     *
+     *
      * With javafx, start() is called when the application is launched.
      */
     @Override
