@@ -3,32 +3,24 @@ package fr.univ_lyon1.info.m1.microblog.model;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Observable;
 
 import fr.univ_lyon1.info.m1.microblog.view.JfxView;
+import javafx.beans.InvalidationListener;
 
 /**
  * Toplevel class for the Y microbloging application's model.
  */
-public class Y {
+public class Y extends Observable {
     /**
      * The list of users.
      *
      */
     private List<User> users = new ArrayList<>();
 
-    /**
-     *  Represents the view.
-     *
-     */
-    private JfxView view;
-
-    /**
-     *
-     * Set the view.
-     * @param viewe the view
-     */
-    public void setView(final JfxView viewe) {
-        this.view = viewe;
+    public Y(){
+        User foo = createUser("foo");
+        User bar = createUser("bar");
     }
 
     /** Create a user and add it to the user's registry.
@@ -44,20 +36,14 @@ public class Y {
 
     /**
      * Create an example set of users and messages, for testing.
-     * @param v the view
      */
-    public void createExampleMessages(final JfxView v) {
-        User foo = createUser("foo");
-        User bar = createUser("bar");
-        setView(v);
-        view.createUsersPanes();
-        Message m1 = new Message("Hello, world!");
-        add(m1);
-        Message m2 = new Message("What is this message?");
-        add(m2);
-        add(new Message("Good bye, world!"));
-        add(new Message("Hello, you!"));
-        add(new Message("Hello hello, world world world."));
+    public void createExampleMessages() {
+        add(new Message("Hello, world!"),users.get(0));
+        add(new Message("What is this message?"),users.get(0));
+        add(new Message("Good bye, world!"),users.get(0));
+        add(new Message("Hello, you!"),users.get(0));
+        add(new Message("Hello hello, world world world."),users.get(0));
+        add(new Message("Le seul message de bar."),users.get(1));
     }
 
     /** Get the users in the registry.
@@ -69,11 +55,12 @@ public class Y {
         return users;
     }
 
-
     /** Post a message.
      * @param message the message
      * */
-    public void add(final Message message) {
-        view.addMessage(message);
+    public void add(final Message message, final User u) {
+        u.addMessages(message);
+        setChanged();
+        notifyObservers(message);
     }
 }

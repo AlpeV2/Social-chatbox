@@ -1,5 +1,8 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * User of the application.
  */
@@ -8,6 +11,16 @@ public class User {
      * The id.
      */
     private String id;
+
+    /**
+     * The list of messages.
+     *
+     */
+    private List<Message> messages = new ArrayList<>();
+
+    public void addMessages (Message message) {
+        this.messages.add(message);
+    }
 
     @Override
     public int hashCode() {

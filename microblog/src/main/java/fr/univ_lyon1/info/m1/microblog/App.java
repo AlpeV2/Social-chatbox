@@ -1,5 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog;
 
+import fr.univ_lyon1.info.m1.microblog.controller.Controller;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 import fr.univ_lyon1.info.m1.microblog.view.JfxView;
@@ -19,12 +20,15 @@ public class App extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
         final Y y = new Y();
+        final Controller c = new Controller(y);
+
         final int width = 600;
         final int height = 600;
+        JfxView v = new JfxView(y, c, stage, width, height);
 
-        JfxView v = new JfxView(y, stage, width, height);
-        v.addMessage(new Message("Hello"));
-        y.createExampleMessages(v);
+        y.addObserver(v); //peut mettre dans le constructeur de la view
+        y.createExampleMessages();
+
 
         // Second view (uncomment to activate)
         // new JfxView(y, new Stage(), 400, 400);

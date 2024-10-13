@@ -1,13 +1,12 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
-import java.util.Date;
+import java.util.*;
 import java.text.SimpleDateFormat;
 
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.Map.Entry;
 
 
+import fr.univ_lyon1.info.m1.microblog.controller.Controller;
 import fr.univ_lyon1.info.m1.microblog.model.BookmarkScoring;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
@@ -29,12 +28,17 @@ import javafx.stage.Stage;
 /**
  * Main class of the View (GUI) of the application.
  */
-public final class JfxView {
+public final class JfxView implements Observer {
 
     /**
      * Represents the model of the BOX.
      */
     private Y model;
+
+    /**
+     * Represents the controller.
+     */
+    private Controller controller;
 
     /**
      * Represents the message of the users.
@@ -69,12 +73,12 @@ public final class JfxView {
      * @param width  set the widht
      * @param height set the height
      */
-    public JfxView(final Y y, final Stage stage, final int width,
-                   final int height) {
+    public JfxView(final Y y, final Controller c, Stage stage, final int width, final int height) {
         stage.setTitle("Y Microblogging");
 
         this.model = y;
-        y.setView(this);
+        this.controller = c;
+
         final VBox root = new VBox(10);
 
         // final Pane search = createSearchWidget();
@@ -218,7 +222,7 @@ public final class JfxView {
      */
     static final String MSG_STYLE = "-fx-background-color: white; "
             + "-fx-border-color: black; -fx-border-width: 1;"
-            + "-fx-border-radius: 10px;" + "-fx-background-radius: 10px;"
+            + "-fx-border-radius: 10px;" + "-fx-background-radius: 10px;"        // Notifie tous les observateurs
             + "-fx-padding: 8px; " + "-fx-margin: 5px; ";
 
 
@@ -235,8 +239,10 @@ public final class JfxView {
         Button bookButton = new Button(bookmarkText);
         bookButton.setOnAction(e -> {
             if (bookButton.getText().equals("Click to bookmark")) {
+                controller.bookmark(true,d);
                 bookButton.setText("⭐");
             } else {
+                controller.bookmark(false,d);
                 bookButton.setText("Click to bookmark");
             }
             sortMessages();
@@ -270,23 +276,18 @@ public final class JfxView {
         t.setMaxSize(lenghtwrite, widthwrite);
         t.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER && e.isControlDown()) {
-                publish(t, u);
+                controller.publish(t.getText(),u);
                 t.clear();
             }
         });
         Button s = new Button("Publish");
         s.setOnAction(e -> {
-            publish(t, u);
+            controller.publish(t.getText(),u);
             t.clear();
         });
         input.getChildren().addAll(t, s);
         return input;
     }
-
-    private void publish(final TextArea t, final User u) {
-        addMessage(new Message(t.getText()));
-    }
-    //test ett
 
     private void sortMessages() {
         for (User u : model.getUsers()) {
@@ -302,6 +303,13 @@ public final class JfxView {
                 sortedMessageList.put(e.getKey(), e.getValue());
             });
             setMessageList(sortedMessageList, u);
+        }
+    }
+
+    @Override
+    public void update(Observable o, Object arg) {
+        if (arg instanceof Message) {
+            addMessage((Message) arg);
         }
     }
 }
