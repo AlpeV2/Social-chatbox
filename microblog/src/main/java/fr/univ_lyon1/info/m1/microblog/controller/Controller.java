@@ -5,18 +5,42 @@ import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 
+/**
+ * Controller of the application.
+ */
 public class Controller {
+
+    /**
+     * Represents the model.
+     */
     private Y model;
 
-    public Controller(Y y){
+    /**
+     * Default constructor for Controller.
+     *
+     * @param y is the application.
+     */
+    public Controller(final Y y) {
         this.model = y;
     }
 
-    public void publish(String content,final User u){
-        model.add(new Message(content),u);
+    /**
+     * Publish a message.
+     *
+     * @param content the content of the message.
+     * @param u the user that publish the message.
+     */
+    public void publish(final String content, final User u) {
+        model.add(new Message(content), u);
     }
 
-    public void bookmark(final boolean bookmarked, MessageData d) {
+    /**
+     * Bookmark a message.
+     *
+     * @param bookmarked a boolean value indicating the desired bookmark status.
+     * @param d the message data to change.
+     */
+    public void bookmark(final boolean bookmarked, final MessageData d) {
         d.setBookmarked(bookmarked);
     }
 }

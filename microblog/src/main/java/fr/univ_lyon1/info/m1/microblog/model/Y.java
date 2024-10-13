@@ -5,9 +5,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Observable;
 
-import fr.univ_lyon1.info.m1.microblog.view.JfxView;
-import javafx.beans.InvalidationListener;
-
 /**
  * Toplevel class for the Y microbloging application's model.
  */
@@ -18,7 +15,10 @@ public class Y extends Observable {
      */
     private List<User> users = new ArrayList<>();
 
-    public Y(){
+    /**
+     * The default constructor of Y.
+     */
+    public Y() {
         User foo = createUser("foo");
         User bar = createUser("bar");
     }
@@ -38,12 +38,12 @@ public class Y extends Observable {
      * Create an example set of users and messages, for testing.
      */
     public void createExampleMessages() {
-        add(new Message("Hello, world!"),users.get(0));
-        add(new Message("What is this message?"),users.get(0));
-        add(new Message("Good bye, world!"),users.get(0));
-        add(new Message("Hello, you!"),users.get(0));
-        add(new Message("Hello hello, world world world."),users.get(0));
-        add(new Message("Le seul message de bar."),users.get(1));
+        add(new Message("Hello, world!"), users.get(0));
+        add(new Message("What is this message?"), users.get(0));
+        add(new Message("Good bye, world!"), users.get(0));
+        add(new Message("Hello, you!"), users.get(0));
+        add(new Message("Hello hello, world world world."), users.get(0));
+        add(new Message("Le seul message de bar."), users.get(1));
     }
 
     /** Get the users in the registry.

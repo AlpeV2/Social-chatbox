@@ -1,6 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
-import java.util.*;
+import java.util.LinkedHashMap;
 import java.text.SimpleDateFormat;
 
 import java.util.Map.Entry;
@@ -73,7 +73,8 @@ public final class JfxView implements Observer {
      * @param width  set the widht
      * @param height set the height
      */
-    public JfxView(final Y y, final Controller c, Stage stage, final int width, final int height) {
+    public JfxView(final Y y, final Controller c, final Stage stage,
+                   final int width, final int height) {
         stage.setTitle("Y Microblogging");
 
         this.model = y;
@@ -222,7 +223,7 @@ public final class JfxView implements Observer {
      */
     static final String MSG_STYLE = "-fx-background-color: white; "
             + "-fx-border-color: black; -fx-border-width: 1;"
-            + "-fx-border-radius: 10px;" + "-fx-background-radius: 10px;"        // Notifie tous les observateurs
+            + "-fx-border-radius: 10px;" + "-fx-background-radius: 10px;"
             + "-fx-padding: 8px; " + "-fx-margin: 5px; ";
 
 
@@ -239,10 +240,10 @@ public final class JfxView implements Observer {
         Button bookButton = new Button(bookmarkText);
         bookButton.setOnAction(e -> {
             if (bookButton.getText().equals("Click to bookmark")) {
-                controller.bookmark(true,d);
+                controller.bookmark(true, d);
                 bookButton.setText("⭐");
             } else {
-                controller.bookmark(false,d);
+                controller.bookmark(false, d);
                 bookButton.setText("Click to bookmark");
             }
             sortMessages();
@@ -276,13 +277,13 @@ public final class JfxView implements Observer {
         t.setMaxSize(lenghtwrite, widthwrite);
         t.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER && e.isControlDown()) {
-                controller.publish(t.getText(),u);
+                controller.publish(t.getText(), u);
                 t.clear();
             }
         });
         Button s = new Button("Publish");
         s.setOnAction(e -> {
-            controller.publish(t.getText(),u);
+            controller.publish(t.getText(), u);
             t.clear();
         });
         input.getChildren().addAll(t, s);
@@ -307,7 +308,7 @@ public final class JfxView implements Observer {
     }
 
     @Override
-    public void update(Observable o, Object arg) {
+    public void update(final Observable o, final Object arg) {
         if (arg instanceof Message) {
             addMessage((Message) arg);
         }

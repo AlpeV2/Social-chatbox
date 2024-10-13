@@ -18,7 +18,12 @@ public class User {
      */
     private List<Message> messages = new ArrayList<>();
 
-    public void addMessages (Message message) {
+    /**
+     * Add a message to the list.
+     *
+     * @param message the message to add
+     */
+    public void addMessages(final Message message) {
         this.messages.add(message);
     }
 
