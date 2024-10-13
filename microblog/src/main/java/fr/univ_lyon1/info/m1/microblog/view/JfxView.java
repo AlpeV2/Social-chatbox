@@ -1,9 +1,13 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
 import java.util.LinkedHashMap;
+import java.util.Date;
+import java.util.Observable;
+import java.util.Collections;
 import java.text.SimpleDateFormat;
 
 import java.util.Map.Entry;
+import java.util.Observer;
 
 
 import fr.univ_lyon1.info.m1.microblog.controller.Controller;
