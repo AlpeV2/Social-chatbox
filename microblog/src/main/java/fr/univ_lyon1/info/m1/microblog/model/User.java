@@ -1,7 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashMap;
 
 /**
  * User of the application.
@@ -14,9 +13,8 @@ public class User {
 
     /**
      * The list of messages.
-     *
      */
-    private List<Message> messages = new ArrayList<>();
+    private LinkedHashMap<Message, MessageData> messages = new LinkedHashMap<>();
 
     /**
      * Add a message to the list.
@@ -24,7 +22,7 @@ public class User {
      * @param message the message to add
      */
     public void addMessages(final Message message) {
-        this.messages.add(message);
+        this.messages.put(message, new MessageData());
     }
 
     @Override
@@ -70,6 +68,24 @@ public class User {
      */
     public String getId() {
         return id;
+    }
+
+    /**
+     * The get of messages.
+     *
+     * @return the messages
+     */
+    public LinkedHashMap<Message, MessageData> getMessages() {
+        return messages;
+    }
+
+    /**
+     * Replace the actual list by the one in parameter.
+     *
+     * @param list the new list
+     */
+    public void setMessage(final LinkedHashMap<Message, MessageData> list) {
+        messages = list;
     }
 
     /**

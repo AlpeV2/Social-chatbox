@@ -1,17 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
-import java.util.LinkedHashMap;
-import java.util.Date;
-import java.util.Observable;
-import java.util.Collections;
-import java.text.SimpleDateFormat;
-
-import java.util.Map.Entry;
-import java.util.Observer;
-
-
 import fr.univ_lyon1.info.m1.microblog.controller.Controller;
-import fr.univ_lyon1.info.m1.microblog.model.BookmarkScoring;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
@@ -28,6 +17,13 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.Map.Entry;
+import java.util.Observable;
+import java.util.Observer;
 
 /**
  * Main class of the View (GUI) of the application.
@@ -118,88 +114,6 @@ public final class JfxView implements Observer {
             Pane textBox = createInputWidget(u);
             userBox.getChildren().addAll(userID, userMsgBox, textBox);
         }
-    }
-
-    /**
-     * Add message m to all users.
-     *
-     * @param m The message of the user
-     */
-    public void addMessage(final Message m) {
-        for (Node u : users.getChildren()) {
-            ScrollPane scroll = (ScrollPane) u;
-            VBox userBox = (VBox) scroll.getContent();
-            VBox userMsg = (VBox) userBox.getChildren().get(1);
-
-            VBox msgBox = createMessageWidget(m, new MessageData());
-            userMsg.getChildren().add(msgBox);
-        }
-        sortMessages();
-    }
-
-    void bookmarkMessage(final Message m, final User user) {
-        for (Node u : users.getChildren()) {
-            ScrollPane scroll = (ScrollPane) u;
-            VBox userBox = (VBox) scroll.getContent();
-            Label userID = (Label) userBox.getChildren().get(0);
-            VBox userMsg = (VBox) userBox.getChildren().get(1);
-
-            String content = null;
-            Button bookBtn = null;
-            for (Node n : userMsg.getChildren()) {
-                if (n instanceof Button) {
-                    bookBtn = (Button) n;
-                } else if (n instanceof Label) {
-                    content = ((Label) n).getText();
-                }
-            }
-            if (content.equals(m.getContent()) && userID.getText()
-                    .equals(user.getId())) {
-                bookBtn.setText("⭐");
-            }
-        }
-        sortMessages();
-    }
-
-    /**
-     * Get a clean list of messages and the associated metadata from the GUI.
-     * <p>
-     * would do: information is stored directly in the GUI. This method must be
-     * deleted before the final version (using a proper MVC).
-     *
-     * @param user represets the user
-     * @return the message
-     */
-    LinkedHashMap<Message, MessageData> getMessageList(final User user) {
-        LinkedHashMap<Message, MessageData> l = new LinkedHashMap<>();
-        for (Node u : users.getChildren()) {
-            ScrollPane scroll = (ScrollPane) u;
-            VBox userBox = (VBox) scroll.getContent();
-            Label userID = (Label) userBox.getChildren().get(0);
-            if (userID.getText().equals(user.getId())) {
-                VBox userMsg = (VBox) userBox.getChildren().get(1);
-
-                for (Node mNode : userMsg.getChildren()) {
-                    Pane mPane = (Pane) mNode;
-                    Message m = null;
-                    MessageData d = new MessageData();
-                    for (Node n : mPane.getChildren()) {
-                        if (n instanceof Button) {
-                            Button bookBtn = (Button) n;
-                            if (bookBtn.getText().equals("⭐")) {
-                                d.setBookmarked(true);
-                            }
-                        } else if (n instanceof Label && m == null) {
-                            m = new Message(((Label) n).getText());
-                        }
-                    }
-                    assert m != null;
-                    l.put(m, d);
-                }
-                break;
-            }
-        }
-        return l;
     }
 
     void setMessageList(final LinkedHashMap<Message, MessageData> messagesData,
@@ -296,25 +210,13 @@ public final class JfxView implements Observer {
 
     private void sortMessages() {
         for (User u : model.getUsers()) {
-            LinkedHashMap<Message, MessageData> messageList = getMessageList(u);
-            new BookmarkScoring().computeScores(messageList);
-            LinkedHashMap<Message, MessageData> sortedMessageList =
-                    new LinkedHashMap<>();
-            messageList.entrySet().stream().sorted(Collections.reverseOrder(
-                    (Entry<Message, MessageData> left,
-                     Entry<Message, MessageData> right) -> {
-                        return left.getValue().compare(right.getValue());
-                    })).forEach((Entry<Message, MessageData> e) -> {
-                sortedMessageList.put(e.getKey(), e.getValue());
-            });
-            setMessageList(sortedMessageList, u);
+            controller.sortMessage(u);
+            setMessageList(model.getMessageList(u), u);
         }
     }
 
     @Override
     public void update(final Observable o, final Object arg) {
-        if (arg instanceof Message) {
-            addMessage((Message) arg);
-        }
+        sortMessages();
     }
 }

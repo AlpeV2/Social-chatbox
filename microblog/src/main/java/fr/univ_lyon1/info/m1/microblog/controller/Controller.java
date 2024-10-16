@@ -28,7 +28,7 @@ public class Controller {
      * Publish a message.
      *
      * @param content the content of the message.
-     * @param u the user that publish the message.
+     * @param u       the user that publish the message.
      */
     public void publish(final String content, final User u) {
         model.add(new Message(content), u);
@@ -38,9 +38,18 @@ public class Controller {
      * Bookmark a message.
      *
      * @param bookmarked a boolean value indicating the desired bookmark status.
-     * @param d the message data to change.
+     * @param d          the message data to change.
      */
     public void bookmark(final boolean bookmarked, final MessageData d) {
-        d.setBookmarked(bookmarked);
+        model.setBookmarked(bookmarked, d);
+    }
+
+    /**
+     * Sort the messages for the user.
+     *
+     * @param u the user.
+     */
+    public void sortMessage(final User u) {
+        model.sortMessages(u);
     }
 }

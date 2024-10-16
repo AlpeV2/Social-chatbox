@@ -12,8 +12,6 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     /**
-     *
-     *
      * With javafx, start() is called when the application is launched.
      */
     @Override
@@ -24,8 +22,11 @@ public class App extends Application {
         final int width = 600;
         final int height = 600;
         JfxView v = new JfxView(y, c, stage, width, height);
+        JfxView v2 = new JfxView(y, c, new Stage(), width, height);
 
         y.addObserver(v); //peut mettre dans le constructeur de la view
+        y.addObserver(v2);
+
         y.createExampleMessages();
 
 
