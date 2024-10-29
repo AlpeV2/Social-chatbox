@@ -31,7 +31,6 @@ public class Message {
      * @param test the content of the message
      */
     public Message(final String test) {
-
         this.content = test;
         date = new Date();
     }

@@ -20,8 +20,7 @@ import javafx.stage.Stage;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.LinkedHashMap;
-import java.util.Map.Entry;
+import java.util.List;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -90,6 +89,8 @@ public final class JfxView implements Observer {
 
         createUsersPanes();
 
+        y.addObserver(this);
+
         // Everything's ready: add it to the scene and display it
         final Scene scene = new Scene(root, width, height);
         stage.setScene(scene);
@@ -101,7 +102,7 @@ public final class JfxView implements Observer {
      */
     public void createUsersPanes() {
         users.getChildren().clear();
-        for (User u : model.getUsers()) {
+        for (User u : controller.getUsers()) {
             ScrollPane p = new ScrollPane();
             VBox userBox = new VBox();
             p.setMinWidth(minwidth);
@@ -116,7 +117,7 @@ public final class JfxView implements Observer {
         }
     }
 
-    void setMessageList(final LinkedHashMap<Message, MessageData> messagesData,
+    void setMessageList(final List<MessageData> messagesData,
                         final User user) {
         for (Node u : users.getChildren()) {
             ScrollPane scroll = (ScrollPane) u;
@@ -126,10 +127,10 @@ public final class JfxView implements Observer {
                 VBox userMsg = (VBox) userBox.getChildren().get(1);
 
                 userMsg.getChildren().clear();
-                for (Entry<Message, MessageData> e : messagesData.entrySet()) {
-                    Message m = e.getKey();
-                    MessageData d = e.getValue();
-                    userMsg.getChildren().add(createMessageWidget(m, d));
+                //System.out.println("l'ordre commence:");
+                for (MessageData m : messagesData) {
+                    //System.out.println(m.getMessage().getContent());
+                    userMsg.getChildren().add(createMessageWidget(m.getMessage(), m, user));
                 }
                 break;
             }
@@ -145,7 +146,7 @@ public final class JfxView implements Observer {
             + "-fx-padding: 8px; " + "-fx-margin: 5px; ";
 
 
-    private VBox createMessageWidget(final Message m, final MessageData d) {
+    private VBox createMessageWidget(final Message m, final MessageData d, final User user) {
         VBox msgBox = new VBox();
 
         String bookmarkText;
@@ -158,13 +159,13 @@ public final class JfxView implements Observer {
         Button bookButton = new Button(bookmarkText);
         bookButton.setOnAction(e -> {
             if (bookButton.getText().equals("Click to bookmark")) {
-                controller.bookmark(true, d);
+                controller.bookmark(true, d, user);
                 bookButton.setText("⭐");
             } else {
-                controller.bookmark(false, d);
+                controller.bookmark(false, d, user);
                 bookButton.setText("Click to bookmark");
             }
-            sortMessages();
+            //sortMessages();
         });
         msgBox.getChildren().add(bookButton);
 
@@ -209,9 +210,9 @@ public final class JfxView implements Observer {
     }
 
     private void sortMessages() {
-        for (User u : model.getUsers()) {
-            controller.sortMessage(u);
-            setMessageList(model.getMessageList(u), u);
+        for (User u : controller.getUsers()) {
+            //controller.sortMessage(u);
+            setMessageList(controller.sortMessage(u), u);
         }
     }
 

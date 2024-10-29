@@ -2,7 +2,7 @@ package fr.univ_lyon1.info.m1.microblog.model;
 
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Map;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -10,16 +10,16 @@ import java.util.Set;
  */
 public class BookmarkScoring {
 
-    /** Compute the score for all messages in messagesData.
-     * @param messagesData The message
-     * */
-    public void computeScores(final Map<Message, MessageData> messagesData) {
-        Set<Message> messages = messagesData.keySet();
+    /**
+     * Compute the score for all messages in messagesDataList.
+     *
+     * @param messagesDataList The messageData list
+     */
+    public void computeScores(final List<MessageData> messagesDataList) {
         Set<String> bookmarkedWords = new HashSet<>();
 
-        messages.forEach((Message m) -> {
-            MessageData d = messagesData.get(m);
-            String[] w = m.getContent().toLowerCase().split("[^\\p{Alpha}]+");
+        messagesDataList.forEach((MessageData d) -> {
+            String[] w = d.getMessage().getContent().toLowerCase().split("[^\\p{Alpha}]+");
             Set<String> words = new HashSet<>();
             words.addAll(Arrays.asList(w));
             d.setWords(words);
@@ -28,16 +28,15 @@ public class BookmarkScoring {
             }
         });
 
-        messages.forEach((Message m) -> {
-            MessageData d = messagesData.get(m);
+        messagesDataList.forEach((MessageData d) -> {
             int score = 0;
-            for (String w : d.getWords()) {
-                if (bookmarkedWords.contains(w)) {
+            for (String x : d.getWords()) {
+                if (bookmarkedWords.contains(x)) {
                     score++;
                 }
             }
             d.setScore(score);
         });
     }
-
 }
+

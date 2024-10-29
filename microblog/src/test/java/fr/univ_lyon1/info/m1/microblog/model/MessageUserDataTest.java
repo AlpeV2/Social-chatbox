@@ -3,6 +3,7 @@ package fr.univ_lyon1.info.m1.microblog.model;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -34,15 +35,16 @@ public class MessageUserDataTest {
         Map<Message, MessageData> msgs = new HashMap<>();
 
         Message m1 = new Message("Hello, world!");
-        add(msgs, m1);
+        add(msgs, m1, "id");
         Message m2 = new Message("Hello, you!");
-        add(msgs, m2);
+        add(msgs, m2, "id");
         Message m3 = new Message("What is this message ?");
-        add(msgs, m3);
+        add(msgs, m3, "id");
         msgs.get(m1).setBookmarked(true);
 
         // When
-        new BookmarkScoring().computeScores(msgs);
+        List<MessageData> messageDataList = new ArrayList<>(msgs.values());
+        new BookmarkScoring().computeScores(messageDataList);
 
         // Then
         assertThat(msgs.get(m1).getScore(), is(2));
@@ -61,7 +63,8 @@ public class MessageUserDataTest {
         assertThat(sorted, contains(m1, m2, m3));
     }
 
-    private void add(final Map<Message, MessageData> msgs, final Message m) {
-        msgs.put(m, new MessageData());
+    private void add(final Map<Message, MessageData> msgs, final Message m, final String userId) {
+        msgs.put(m, new MessageData(m, userId));
     }
+
 }

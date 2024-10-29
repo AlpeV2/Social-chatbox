@@ -1,6 +1,7 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
-import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * User of the application.
@@ -10,20 +11,6 @@ public class User {
      * The id.
      */
     private String id;
-
-    /**
-     * The list of messages.
-     */
-    private LinkedHashMap<Message, MessageData> messages = new LinkedHashMap<>();
-
-    /**
-     * Add a message to the list.
-     *
-     * @param message the message to add
-     */
-    public void addMessages(final Message message) {
-        this.messages.put(message, new MessageData());
-    }
 
     @Override
     public int hashCode() {
@@ -70,22 +57,14 @@ public class User {
         return id;
     }
 
-    /**
-     * The get of messages.
-     *
-     * @return the messages
-     */
-    public LinkedHashMap<Message, MessageData> getMessages() {
-        return messages;
-    }
 
     /**
-     * Replace the actual list by the one in parameter.
-     *
-     * @param list the new list
+     * Sort the list of messages for the user.
      */
-    public void setMessage(final LinkedHashMap<Message, MessageData> list) {
-        messages = list;
+    public List<MessageData> sortMessages(final List<MessageData> messageDataList) {
+        new BookmarkScoring().computeScores(messageDataList);
+        return messageDataList.stream().sorted(MessageData::compare).collect(Collectors.toList())
+                .reversed();
     }
 
     /**

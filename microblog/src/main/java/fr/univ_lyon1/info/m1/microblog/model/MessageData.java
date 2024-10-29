@@ -7,6 +7,17 @@ import java.util.Set;
  * Piece of data associated to a message for a particular user.
  */
 public class MessageData {
+
+    private String userId;
+    private Message message;
+
+    /**
+     * Represent the data of the message, the userID and the message.
+     */
+    public MessageData(final Message message, final String userId) {
+        this.userId = userId;
+        this.message = message;
+    }
     /**
      * Represents the data associated with a message.
      */
@@ -100,5 +111,21 @@ public class MessageData {
             return -1;
         }
         throw new AssertionError("Case not covered in comparision");
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(final String userId) {
+        this.userId = userId;
+    }
+
+    public Message getMessage() {
+        return message;
+    }
+
+    public void setMessage(final Message message) {
+        this.message = message;
     }
 }

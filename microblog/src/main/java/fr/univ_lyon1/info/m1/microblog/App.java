@@ -22,16 +22,8 @@ public class App extends Application {
         final int width = 600;
         final int height = 600;
         JfxView v = new JfxView(y, c, stage, width, height);
-        JfxView v2 = new JfxView(y, c, new Stage(), width, height);
-
-        y.addObserver(v); //peut mettre dans le constructeur de la view
-        y.addObserver(v2);
-
-        y.createExampleMessages();
-
-
-        // Second view (uncomment to activate)
-        // new JfxView(y, new Stage(), 400, 400);
+        c.createExampleMessages();
+        //JfxView v2 = new JfxView(y, c, new Stage(), width, height);
     }
 
     /**
