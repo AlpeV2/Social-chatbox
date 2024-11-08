@@ -8,6 +8,7 @@ import fr.univ_lyon1.info.m1.microblog.model.dao.MessageDao;
 import fr.univ_lyon1.info.m1.microblog.model.dao.MessageDataDao;
 import fr.univ_lyon1.info.m1.microblog.model.dao.UserDao;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,17 +25,17 @@ public class Controller {
     /**
      * Represents the userDao.
      */
-    private UserDao usersDao = new UserDao();
+    private UserDao usersDao;
 
     /**
      * Represents the messageDao.
      */
-    private MessageDao messagesDao = new MessageDao();
+    private MessageDao messagesDao;
 
     /**
      * Represents the messageDataDao.
      */
-    private MessageDataDao messageDataDao = new MessageDataDao();
+    private MessageDataDao messageDataDao;
 
 
     /**
@@ -42,10 +43,11 @@ public class Controller {
      *
      * @param y is the application.
      */
-    public Controller(final Y y) {
+    public Controller(final Y y) throws IOException {
         this.model = y;
-        createUser("foo");
-        createUser("bar");
+        this.usersDao = new UserDao();
+        this.messagesDao = new MessageDao();
+        this.messageDataDao = new MessageDataDao(messagesDao.getAllMessages());
     }
 
     /**
@@ -58,26 +60,13 @@ public class Controller {
     }
 
     /**
-     * Create example messages.
-     *
-     */
-    public void createExampleMessages() {
-        publish("Hello, world!", usersDao.getUserById("foo"));
-        publish("What is this message?", usersDao.getUserById("foo"));
-        publish("Good bye, world!", usersDao.getUserById("foo"));
-        publish("Hello, you!", usersDao.getUserById("foo"));
-        publish("Hello hello, world world world.", usersDao.getUserById("foo"));
-        publish("Le seul message de bar.", usersDao.getUserById("bar"));
-    }
-
-    /**
      * Publish a message.
      *
      * @param content the content of the message.
      * @param u       the user that publish the message.
      */
     public void publish(final String content, final User u) {
-        final Message message = messagesDao.createMessage(content, u);
+        final Message message = messagesDao.createMessage(content, u.getId());
         for (final User us : usersDao.getAllUsers()) {
             messageDataDao.createMessageData(message, us.getId());
         }
@@ -117,5 +106,9 @@ public class Controller {
      */
     public List<User> getUsers() {
         return usersDao.getAllUsers();
+    }
+
+    public void update (){
+        model.update();
     }
 }

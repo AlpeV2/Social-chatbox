@@ -12,12 +12,23 @@ public class MessageData {
     private Message message;
 
     /**
-     * Represent the data of the message, the userID and the message.
+     * Constructor for MessageData.
+     */
+    public MessageData(final Message message, final String userId, final boolean isBookm, final int s) {
+        this.userId = userId;
+        this.message = message;
+        this.isBookmarked = isBookm;
+        this.score = s;
+    }
+
+    /**
+     * Constructor for MessageData.
      */
     public MessageData(final Message message, final String userId) {
         this.userId = userId;
         this.message = message;
     }
+
     /**
      * Represents the data associated with a message.
      */
@@ -30,7 +41,6 @@ public class MessageData {
 
     /**
      * Represents the words.
-     *
      */
     private Set<String> words = new HashSet<>();
 

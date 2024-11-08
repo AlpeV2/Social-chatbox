@@ -1,0 +1,14 @@
+[
+    {
+        "content": "Yo",
+        "userId": "foo",
+        "date": "15/09/2003",
+        "messageId": 1
+    },
+    {
+        "content": "Yo2",
+        "userId": "bar",
+        "date": "15/09/2003",
+        "messageId": 2
+    }
+]

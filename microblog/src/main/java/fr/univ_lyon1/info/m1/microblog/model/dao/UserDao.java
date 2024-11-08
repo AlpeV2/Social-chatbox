@@ -1,8 +1,13 @@
 package fr.univ_lyon1.info.m1.microblog.model.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 
+import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Date;
 
 /**
  * Represent the class DAO.
@@ -10,6 +15,27 @@ import java.util.ArrayList;
 public class UserDao {
 
     private ArrayList<User> users = new ArrayList<>();
+
+    public UserDao () {
+        this.readJson();
+    }
+
+    public void readJson (){
+        ObjectMapper mapper = new ObjectMapper();
+        try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream("user.json")) {
+            if (inputStream == null) {
+                System.err.println("File user.json not found");
+                return;
+            }
+            JsonNode arrayNode = mapper.readTree(inputStream);
+            for (JsonNode rootNode : arrayNode) {
+                String idUser = rootNode.path("idUser").asText();
+                users.add(new User(idUser));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
     /**
      * Create a user and add it to the registry.

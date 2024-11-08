@@ -2,6 +2,7 @@ package fr.univ_lyon1.info.m1.microblog;
 
 import fr.univ_lyon1.info.m1.microblog.controller.Controller;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
+import fr.univ_lyon1.info.m1.microblog.model.dao.MessageDao;
 import fr.univ_lyon1.info.m1.microblog.view.JfxView;
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -22,7 +23,7 @@ public class App extends Application {
         final int width = 600;
         final int height = 600;
         JfxView v = new JfxView(y, c, stage, width, height);
-        c.createExampleMessages();
+        c.update();
         //JfxView v2 = new JfxView(y, c, new Stage(), width, height);
     }
 

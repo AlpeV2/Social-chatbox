@@ -17,6 +17,16 @@ public class Message {
     private Date date;
 
     /**
+     * Represent the id of the message.
+     */
+    private int idMessage;
+
+    /**
+     * Represent the id of the author.
+     */
+    private String idUser;
+
+    /**
      * Get the content of the message.
      *
      * @return the content
@@ -30,9 +40,23 @@ public class Message {
      *
      * @param test the content of the message
      */
-    public Message(final String test) {
+    public Message(final String test, final String author, final int id) {
         this.content = test;
+        this.idUser = author;
+        this.idMessage = id;
         date = new Date();
+    }
+
+    /**
+     * Build a Message object from it's content, date, id, author.
+     *
+     * @param test the content of the message
+     */
+    public Message(final String test, final String author, final Date d, final int id) {
+        this.content = test;
+        this.idUser = author;
+        this.date = d;
+        this.idMessage = id;
     }
 
     /**
@@ -42,5 +66,17 @@ public class Message {
      */
     public Date getDate() {
         return date;
+    }
+
+    public int getIdMessage() {
+        return idMessage;
+    }
+
+    public String getIdUser() {
+        return idUser;
+    }
+
+    public void setIdUser(String idUser) {
+        this.idUser = idUser;
     }
 }

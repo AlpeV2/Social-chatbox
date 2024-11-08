@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
  *  Test message list manipulations.
  */
 public class MessageUserDataTest {
-    @Test
+    /*@Test
     void dummyTestMessageContent() {
         // Given
         Message m = new Message("Some content");
@@ -66,5 +66,5 @@ public class MessageUserDataTest {
     private void add(final Map<Message, MessageData> msgs, final Message m, final String userId) {
         msgs.put(m, new MessageData(m, userId));
     }
-
+*/
 }

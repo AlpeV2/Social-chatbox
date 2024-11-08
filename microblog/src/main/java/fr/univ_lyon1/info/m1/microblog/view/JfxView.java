@@ -127,9 +127,7 @@ public final class JfxView implements Observer {
                 VBox userMsg = (VBox) userBox.getChildren().get(1);
 
                 userMsg.getChildren().clear();
-                //System.out.println("l'ordre commence:");
                 for (MessageData m : messagesData) {
-                    //System.out.println(m.getMessage().getContent());
                     userMsg.getChildren().add(createMessageWidget(m.getMessage(), m, user));
                 }
                 break;
@@ -174,9 +172,9 @@ public final class JfxView implements Observer {
         msgBox.getChildren().add(label);
 
 
-        Date heure = m.getDate();
+        Date da = m.getDate();
         SimpleDateFormat format = new SimpleDateFormat("dd-MM-yyyy");
-        String dateformat = format.format(heure);
+        String dateformat = format.format(da);
 
         final Label date = new Label("Date : " + dateformat);
         date.setTextFill(Color.LIGHTGRAY);
