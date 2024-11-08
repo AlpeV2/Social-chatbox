@@ -114,4 +114,45 @@ public class MessageDataDao {
                 .filter(data -> data.getUserId().equals(userId)  && data.getMessage() == message)
                 .findFirst();
     }
+
+    public void  setBookmarked (MessageData md, final boolean bookmarked){
+        ObjectMapper mapper = new ObjectMapper();
+        File jsonFile = new File("src/main/resources/messageData.json");
+
+        try {
+            // Lire le fichier JSON existant
+            JsonNode rootNode = mapper.readTree(jsonFile);
+
+            if (rootNode.isArray()) {
+                ArrayNode arrayNode = (ArrayNode) rootNode;
+                boolean found = false;
+
+                // Parcourir les éléments du fichier JSON pour trouver le bon message
+                for (JsonNode node : arrayNode) {
+                    String idUser = node.path("idUser").asText();
+                    int idMessage = node.path("idMessage").asInt();
+
+                    // Vérifier si cet élément correspond à notre `MessageData`
+                    if (idUser.equals(md.getUserId()) && idMessage == md.getMessage().getIdMessage()) {
+                        ((ObjectNode) node).put("isBookmarked", bookmarked);
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (found) {
+                    // Sauvegarder les modifications dans le fichier JSON
+                    mapper.enable(SerializationFeature.INDENT_OUTPUT);
+                    mapper.writeValue(jsonFile, arrayNode);
+                    System.out.println("Le champ isBookmarked a été mis à jour.");
+                } else {
+                    System.err.println("MessageData non trouvé pour mise à jour.");
+                }
+            } else {
+                System.err.println("Le fichier JSON n'est pas au format attendu.");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

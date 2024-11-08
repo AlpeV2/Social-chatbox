@@ -111,7 +111,7 @@
 }, {
   "idUser" : "foo",
   "idMessage" : 13,
-  "isBookmarked" : 0,
+  "isBookmarked" : true,
   "score" : -1
 }, {
   "idUser" : "bar",
@@ -126,7 +126,7 @@
 }, {
   "idUser" : "bar",
   "idMessage" : 14,
-  "isBookmarked" : 0,
+  "isBookmarked" : true,
   "score" : -1
 }, {
   "idUser" : "foo",

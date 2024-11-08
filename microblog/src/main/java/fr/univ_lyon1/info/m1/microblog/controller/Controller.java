@@ -85,6 +85,7 @@ public class Controller {
                 messageDataDao.getOneMessageData(d.getMessage(), user.getId());
         if (mData.isPresent()) {
             mData.get().setBookmarked(bookmarked);
+            messageDataDao.setBookmarked(mData.get(),bookmarked);
             model.update();
         }
     }
