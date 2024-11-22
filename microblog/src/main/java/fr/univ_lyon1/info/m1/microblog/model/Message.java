@@ -76,7 +76,7 @@ public class Message {
         return idUser;
     }
 
-    public void setIdUser(String idUser) {
+    public void setIdUser(final String idUser) {
         this.idUser = idUser;
     }
 }

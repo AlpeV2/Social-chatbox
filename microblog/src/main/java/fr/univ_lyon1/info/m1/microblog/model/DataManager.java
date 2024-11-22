@@ -1,0 +1,109 @@
+package fr.univ_lyon1.info.m1.microblog.model;
+
+import fr.univ_lyon1.info.m1.microblog.model.dao.MessageDataSQL;
+import fr.univ_lyon1.info.m1.microblog.model.dao.MessageSQL;
+import fr.univ_lyon1.info.m1.microblog.model.dao.UserSQL;
+
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Data manager of the application.
+ */
+public class DataManager {
+
+    /**
+     * Represents the userDao.
+     */
+    private UserSQL usersDao;
+
+    /**
+     * Represents the messageDao.
+     */
+    private MessageSQL messagesDao;
+
+    /**
+     * Represents the messageDataDao.
+     */
+    private MessageDataSQL messageDataDao;
+
+    /**
+     * Default constructor for DataManager.
+     */
+    public DataManager() {
+        this.usersDao = new UserSQL();
+        this.messagesDao = new MessageSQL();
+        this.messageDataDao = new MessageDataSQL();
+        this.createUser("foo");
+        this.createUser("bar");
+    }
+
+    /**
+     * Create a user.
+     *
+     * @param id the id of the user
+     */
+    public void createUser(final String id) {
+        usersDao.createUser(id);
+    }
+
+    /**
+     * Publish a message.
+     *
+     * @param content the content of the message.
+     * @param u       the user that publish the message.
+     */
+    public void publish(final String content, final User u) {
+        final Message message = messagesDao.createMessage(content, u.getId());
+        for (final User us : usersDao.getAllUsers()) {
+            messageDataDao.createMessageData(message.getIdMessage(), us.getId());
+        }
+    }
+
+    /**
+     * Bookmark a message.
+     *
+     * @param bookmarked a boolean value indicating the desired bookmark status.
+     * @param d          the message data to change.
+     * @param user       the user that bookmark the message.
+     */
+    public void bookmark(final boolean bookmarked, final MessageData d, final User user) {
+        Optional<MessageData> mData =
+                messageDataDao.getOneMessageData(d.getMessageId(), user.getId());
+        if (mData.isPresent()) {
+            mData.get().setBookmarked(bookmarked);
+            messageDataDao.setBookmarked(mData.get(), bookmarked);
+        }
+    }
+
+    /**
+     * Sort the messages for the user.
+     *
+     * @param u the user.
+     * @return the list of MessageData sorted
+     */
+    public List<MessageData> sortMessage(final User u) throws SQLException {
+        return u.sortMessages(messageDataDao.getMessageDataForUser(u.getId()),
+                              messagesDao.getAllMessages());
+    }
+
+    /**
+     * Get all the users.
+     *
+     * @return the list of User.
+     */
+    public List<User> getUsers() {
+        return usersDao.getAllUsers();
+    }
+
+    /**
+     * Get one message by his id.
+     *
+     * @param id the id of the message.
+     * @return the message
+     */
+    public Message getMessageById(final int id) {
+        return messagesDao.getMessageById(id);
+    }
+}

@@ -9,14 +9,15 @@ import java.util.Set;
 public class MessageData {
 
     private String userId;
-    private Message message;
+    private int messageId;
 
     /**
      * Constructor for MessageData.
      */
-    public MessageData(final Message message, final String userId, final boolean isBookm, final int s) {
+    public MessageData(final int messageId, final String userId,
+                       final boolean isBookm, final int s) {
         this.userId = userId;
-        this.message = message;
+        this.messageId = messageId;
         this.isBookmarked = isBookm;
         this.score = s;
     }
@@ -24,9 +25,9 @@ public class MessageData {
     /**
      * Constructor for MessageData.
      */
-    public MessageData(final Message message, final String userId) {
+    public MessageData(final int messId, final String userId) {
         this.userId = userId;
-        this.message = message;
+        this.messageId = messId;
     }
 
     /**
@@ -131,11 +132,7 @@ public class MessageData {
         this.userId = userId;
     }
 
-    public Message getMessage() {
-        return message;
-    }
-
-    public void setMessage(final Message message) {
-        this.message = message;
+    public int getMessageId() {
+        return messageId;
     }
 }

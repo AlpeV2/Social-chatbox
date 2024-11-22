@@ -2,7 +2,6 @@ package fr.univ_lyon1.info.m1.microblog;
 
 import fr.univ_lyon1.info.m1.microblog.controller.Controller;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
-import fr.univ_lyon1.info.m1.microblog.model.dao.MessageDao;
 import fr.univ_lyon1.info.m1.microblog.view.JfxView;
 import javafx.application.Application;
 import javafx.stage.Stage;

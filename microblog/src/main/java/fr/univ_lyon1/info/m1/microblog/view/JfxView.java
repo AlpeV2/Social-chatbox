@@ -18,6 +18,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -119,18 +120,20 @@ public final class JfxView implements Observer {
 
     void setMessageList(final List<MessageData> messagesData,
                         final User user) {
-        for (Node u : users.getChildren()) {
-            ScrollPane scroll = (ScrollPane) u;
-            VBox userBox = (VBox) scroll.getContent();
-            Label userID = (Label) userBox.getChildren().get(0);
-            if (userID.getText().equals(user.getId())) {
-                VBox userMsg = (VBox) userBox.getChildren().get(1);
-
-                userMsg.getChildren().clear();
-                for (MessageData m : messagesData) {
-                    userMsg.getChildren().add(createMessageWidget(m.getMessage(), m, user));
+        if (!messagesData.isEmpty()) {
+            for (Node u : users.getChildren()) {
+                ScrollPane scroll = (ScrollPane) u;
+                VBox userBox = (VBox) scroll.getContent();
+                Label userID = (Label) userBox.getChildren().get(0);
+                if (userID.getText().equals(user.getId())) {
+                    VBox userMsg = (VBox) userBox.getChildren().get(1);
+                    userMsg.getChildren().clear();
+                    for (MessageData m : messagesData) {
+                        Message mess = controller.getMessageById(m.getMessageId());
+                        userMsg.getChildren().add(createMessageWidget(mess, m, user));
+                    }
+                    break;
                 }
-                break;
             }
         }
     }
@@ -163,7 +166,6 @@ public final class JfxView implements Observer {
                 controller.bookmark(false, d, user);
                 bookButton.setText("Click to bookmark");
             }
-            //sortMessages();
         });
         msgBox.getChildren().add(bookButton);
 
@@ -207,15 +209,18 @@ public final class JfxView implements Observer {
         return input;
     }
 
-    private void sortMessages() {
+    private void sortMessages() throws SQLException {
         for (User u : controller.getUsers()) {
-            //controller.sortMessage(u);
             setMessageList(controller.sortMessage(u), u);
         }
     }
 
     @Override
     public void update(final Observable o, final Object arg) {
-        sortMessages();
+        try {
+            sortMessages();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

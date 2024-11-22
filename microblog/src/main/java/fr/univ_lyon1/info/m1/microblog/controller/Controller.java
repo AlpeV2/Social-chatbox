@@ -1,16 +1,12 @@
 package fr.univ_lyon1.info.m1.microblog.controller;
-
-import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.DataManager;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
-import fr.univ_lyon1.info.m1.microblog.model.dao.MessageDao;
-import fr.univ_lyon1.info.m1.microblog.model.dao.MessageDataDao;
-import fr.univ_lyon1.info.m1.microblog.model.dao.UserDao;
-
+import fr.univ_lyon1.info.m1.microblog.model.Message;
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Controller of the application.
@@ -23,20 +19,9 @@ public class Controller {
     private Y model;
 
     /**
-     * Represents the userDao.
+     * Represents the data manager.
      */
-    private UserDao usersDao;
-
-    /**
-     * Represents the messageDao.
-     */
-    private MessageDao messagesDao;
-
-    /**
-     * Represents the messageDataDao.
-     */
-    private MessageDataDao messageDataDao;
-
+    private DataManager interfaceDao;
 
     /**
      * Default constructor for Controller.
@@ -45,9 +30,7 @@ public class Controller {
      */
     public Controller(final Y y) throws IOException {
         this.model = y;
-        this.usersDao = new UserDao();
-        this.messagesDao = new MessageDao();
-        this.messageDataDao = new MessageDataDao(messagesDao.getAllMessages());
+        this.interfaceDao = new DataManager();
     }
 
     /**
@@ -56,7 +39,8 @@ public class Controller {
      * @param id the id of the user
      */
     public void createUser(final String id) {
-        User u = usersDao.createUser(id);
+        interfaceDao.createUser(id);
+        //model.update();
     }
 
     /**
@@ -66,10 +50,7 @@ public class Controller {
      * @param u       the user that publish the message.
      */
     public void publish(final String content, final User u) {
-        final Message message = messagesDao.createMessage(content, u.getId());
-        for (final User us : usersDao.getAllUsers()) {
-            messageDataDao.createMessageData(message, us.getId());
-        }
+        interfaceDao.publish(content, u);
         model.update();
     }
 
@@ -81,13 +62,8 @@ public class Controller {
      * @param user       the user that bookmark the message.
      */
     public void bookmark(final boolean bookmarked, final MessageData d, final User user) {
-        Optional<MessageData> mData =
-                messageDataDao.getOneMessageData(d.getMessage(), user.getId());
-        if (mData.isPresent()) {
-            mData.get().setBookmarked(bookmarked);
-            messageDataDao.setBookmarked(mData.get(),bookmarked);
-            model.update();
-        }
+        interfaceDao.bookmark(bookmarked, d, user);
+        model.update();
     }
 
     /**
@@ -96,8 +72,8 @@ public class Controller {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u) {
-        return u.sortMessages(messageDataDao.getMessageDataForUser(u.getId()));
+    public List<MessageData> sortMessage(final User u) throws SQLException {
+        return interfaceDao.sortMessage(u);
     }
 
     /**
@@ -106,10 +82,23 @@ public class Controller {
      * @return the list of User.
      */
     public List<User> getUsers() {
-        return usersDao.getAllUsers();
+        return interfaceDao.getUsers();
     }
 
-    public void update (){
+    /**
+     * Get one message by his id.
+     *
+     * @param id the id of the message.
+     * @return the message
+     */
+    public Message getMessageById(final int id) {
+        return interfaceDao.getMessageById(id);
+    }
+
+    /**
+     * Update the view.
+     */
+    public void update() {
         model.update();
     }
 }

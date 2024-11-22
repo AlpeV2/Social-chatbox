@@ -61,8 +61,9 @@ public class User {
     /**
      * Sort the list of messages for the user.
      */
-    public List<MessageData> sortMessages(final List<MessageData> messageDataList) {
-        new BookmarkScoring().computeScores(messageDataList);
+    public List<MessageData> sortMessages(final List<MessageData> messageDataList,
+                                          final List<Message> messageList) {
+        new BookmarkScoring().computeScores(messageDataList, messageList);
         return messageDataList.stream().sorted(MessageData::compare).collect(Collectors.toList())
                 .reversed();
     }
