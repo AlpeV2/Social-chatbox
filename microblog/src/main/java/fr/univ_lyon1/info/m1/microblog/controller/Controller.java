@@ -67,6 +67,12 @@ public class Controller {
         model.update();
     }
 
+    public void delete(final int id) {
+        interfaceDao.delete(id);
+        model.update();
+    }
+
+
     /**
      * Bookmark a message.
      *

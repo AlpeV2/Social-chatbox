@@ -62,6 +62,12 @@ public class DataManager {
         }
     }
 
+    public void delete(final int id) {
+        messageDataDao.deleteMessage(id);
+        messagesDao.deleteMessage(id);
+
+    }
+
     /**
      * Bookmark a message.
      *
