@@ -72,6 +72,17 @@ public class MessageDataSQL {
         }
     }
 
+    public void deleteMessageData(int id) {
+        String sql = "DELETE FROM messageData WHERE idMessage = ?";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
     /**
      * Get all MessageData for one user.
      *

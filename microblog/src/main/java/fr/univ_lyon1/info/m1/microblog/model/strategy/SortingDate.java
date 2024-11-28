@@ -1,0 +1,30 @@
+package fr.univ_lyon1.info.m1.microblog.model.strategy;
+
+import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.MessageData;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class SortingDate implements SortingStrategy {
+    public List<MessageData> sortMessages(final List<MessageData> messageDataList,
+                                          final List<Message> messageList) {
+        List<Message> sortedMessages = messageList.stream()
+                .sorted((m1, m2) -> m2.getDate().compareTo(m1.getDate()))
+                .collect(Collectors.toList());
+
+        Map<Integer, MessageData> messageDataMap = messageDataList.stream()
+                .collect(Collectors.toMap(MessageData::getMessageId, md -> md));
+
+        List<MessageData> sortedMessageDataList = sortedMessages.stream()
+                .map(message -> messageDataMap.get(message.getIdMessage()))
+                .collect(Collectors.toList());
+
+        return sortedMessageDataList;
+    }
+
+    public String toString(){
+        return "Date sorting";
+    }
+}

@@ -5,12 +5,12 @@ import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingBookmark;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingDate;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingStrategy;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -20,20 +20,12 @@ import javafx.stage.Stage;
 
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
-import java.util.Observable;
-import java.util.Observer;
+import java.util.*;
 
 /**
  * Main class of the View (GUI) of the application.
  */
 public final class JfxView implements Observer {
-
-    /**
-     * Represents the model of the BOX.
-     */
-    private Y model;
 
     /**
      * Represents the controller.
@@ -44,6 +36,9 @@ public final class JfxView implements Observer {
      * Represents the message of the users.
      */
     private HBox users;
+
+
+    private final Map<User,SortingStrategy> userSortingStrategies = new HashMap<>(); // a modifier
 
     /**
      * Represents the message numbers of the message.
@@ -77,7 +72,6 @@ public final class JfxView implements Observer {
                    final int width, final int height) {
         stage.setTitle("Y Microblogging");
 
-        this.model = y;
         this.controller = c;
 
         final VBox root = new VBox(10);
@@ -110,11 +104,30 @@ public final class JfxView implements Observer {
             p.setContent(userBox);
             users.getChildren().add(p);
 
+            ComboBox<SortingStrategy> sortingStrategies = new ComboBox<>();
+            sortingStrategies.getItems().addAll(
+                    controller.getAllSortingStrategy()
+            );
+            sortingStrategies.getSelectionModel().selectFirst();
+            sortingStrategies.setOnAction(event -> {
+                SortingStrategy selected = sortingStrategies.getValue();
+                if (selected != null) {
+                    try {
+                        userSortingStrategies.put(u,selected);
+                        sortMessages();
+                    } catch (SQLException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            });
+            userSortingStrategies.put(u,sortingStrategies.getValue());
+
             VBox userMsgBox = new VBox();
             Label userID = new Label(u.getId());
 
             Pane textBox = createInputWidget(u);
-            userBox.getChildren().addAll(userID, userMsgBox, textBox);
+
+            userBox.getChildren().addAll(userID, sortingStrategies, userMsgBox, textBox);
         }
     }
 
@@ -126,7 +139,7 @@ public final class JfxView implements Observer {
                 VBox userBox = (VBox) scroll.getContent();
                 Label userID = (Label) userBox.getChildren().get(0);
                 if (userID.getText().equals(user.getId())) {
-                    VBox userMsg = (VBox) userBox.getChildren().get(1);
+                    VBox userMsg = (VBox) userBox.getChildren().get(2);
                     userMsg.getChildren().clear();
                     for (MessageData m : messagesData) {
                         Message mess = controller.getMessageById(m.getMessageId());
@@ -150,26 +163,6 @@ public final class JfxView implements Observer {
     private VBox createMessageWidget(final Message m, final MessageData d, final User user) {
         VBox msgBox = new VBox();
 
-        String bookmarkText;
-        boolean bookmarked = d.isBookmarked();
-        if (bookmarked) {
-            bookmarkText = "⭐";
-        } else {
-            bookmarkText = "Click to bookmark";
-        }
-        Button bookButton = new Button(bookmarkText);
-        bookButton.setOnAction(e -> {
-            if (bookButton.getText().equals("Click to bookmark")) {
-                controller.bookmark(true, d, user);
-                bookButton.setText("⭐");
-            } else {
-                controller.bookmark(false, d, user);
-                bookButton.setText("Click to bookmark");
-            }
-        });
-        msgBox.getChildren().add(bookButton);
-
-
         final Label label = new Label(m.getContent());
         msgBox.getChildren().add(label);
 
@@ -185,6 +178,38 @@ public final class JfxView implements Observer {
         final Label score = new Label("Score : " + d.getScore());
         score.setTextFill(Color.LIGHTGRAY);
         msgBox.getChildren().add(score);
+
+        HBox buttonsBox = new HBox(100);
+
+        String bookmarkText;
+        boolean bookmarked = d.isBookmarked();
+        if (bookmarked) {
+            buttonsBox.setSpacing(210);
+            bookmarkText = "⭐";
+        } else {
+            bookmarkText = "Click to bookmark";
+        }
+        Button bookButton = new Button(bookmarkText);
+        bookButton.setOnAction(e -> {
+            if (bookButton.getText().equals("Click to bookmark")) {
+                controller.bookmark(true, d, user);
+                bookButton.setText("⭐");
+            } else {
+                controller.bookmark(false, d, user);
+                bookButton.setText("Click to bookmark");
+            }
+        });
+        buttonsBox.getChildren().add(bookButton);
+
+        if (m.getIdUser().equals(user.getId())) {
+            Button deleteButton = new Button("x");
+            deleteButton.setOnAction(e -> {
+                controller.deleteMessage(d.getMessageId());
+            });
+            buttonsBox.getChildren().add(deleteButton);
+        }
+
+        msgBox.getChildren().add(buttonsBox);
 
         msgBox.setStyle(MSG_STYLE);
         return msgBox;
@@ -211,7 +236,7 @@ public final class JfxView implements Observer {
 
     private void sortMessages() throws SQLException {
         for (User u : controller.getUsers()) {
-            setMessageList(controller.sortMessage(u), u);
+            setMessageList(controller.sortMessage(u,userSortingStrategies.get(u)), u);
         }
     }
 

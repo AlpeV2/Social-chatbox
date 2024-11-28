@@ -4,8 +4,13 @@ import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingBookmark;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingDate;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingStrategy;
+
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -32,6 +37,14 @@ public class Controller {
         this.model = y;
         this.interfaceDao = new DataManager();
     }
+
+    public List<SortingStrategy> getAllSortingStrategy () {
+        return model.getAllSortingStartegy();
+    }
+
+    /*public void changeSorting (final User u, final SortingStrategy sortingStrategy ) {
+        model.changeSorting(u,sortingStrategy);
+    }*/
 
     /**
      * Create a user.
@@ -72,8 +85,13 @@ public class Controller {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u) throws SQLException {
-        return interfaceDao.sortMessage(u);
+    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy ) throws SQLException {
+        return interfaceDao.sortMessage(u, sortingStrategy);
+    }
+
+    public void deleteMessage(final int id) {
+        interfaceDao.deleteMessage(id);
+        model.update();
     }
 
     /**

@@ -73,6 +73,18 @@ public class MessageSQL {
         return message;
     }
 
+    public void deleteMessage(int id) {
+        String sql = "DELETE FROM message WHERE idMessage = ?";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+    }
+
     /**
      * Get the next id available in the database.
      *

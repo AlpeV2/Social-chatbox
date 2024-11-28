@@ -22,8 +22,8 @@ public class App extends Application {
         final int width = 600;
         final int height = 600;
         JfxView v = new JfxView(y, c, stage, width, height);
-        c.update();
         //JfxView v2 = new JfxView(y, c, new Stage(), width, height);
+        c.update();
     }
 
     /**
