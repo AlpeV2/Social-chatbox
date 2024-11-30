@@ -143,6 +143,9 @@ public final class JfxView implements Observer {
                     userMsg.getChildren().clear();
                     for (MessageData m : messagesData) {
                         Message mess = controller.getMessageById(m.getMessageId());
+                        if (controller.unauthorizedWords(mess)) {
+                            continue;
+                        }
                         userMsg.getChildren().add(createMessageWidget(mess, m, user));
                     }
                     break;

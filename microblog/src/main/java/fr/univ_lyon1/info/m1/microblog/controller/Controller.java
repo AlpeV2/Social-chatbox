@@ -63,8 +63,13 @@ public class Controller {
      * @param u       the user that publish the message.
      */
     public void publish(final String content, final User u) {
-        interfaceDao.publish(content, u);
-        model.update();
+        Message test = new Message(content,"test",99);
+        if(!unauthorizedWords(test))
+        {
+            interfaceDao.publish(content, u);
+            model.update();
+        }
+
     }
 
     public void delete(final int id) {
@@ -72,6 +77,10 @@ public class Controller {
         model.update();
     }
 
+
+    public boolean unauthorizedWords(final Message d) {
+        return d.bannedContent(d.getContent());
+    }
 
     /**
      * Bookmark a message.

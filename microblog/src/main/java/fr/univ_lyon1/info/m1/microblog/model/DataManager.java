@@ -58,12 +58,13 @@ public class DataManager {
     public void publish(final String content, final User u) {
         final Message message = messagesDao.createMessage(content, u.getId());
         for (final User us : usersDao.getAllUsers()) {
+
             messageDataDao.createMessageData(message.getIdMessage(), us.getId());
         }
     }
 
     public void delete(final int id) {
-        messageDataDao.deleteMessage(id);
+        messageDataDao.deleteMessageData(id);
         messagesDao.deleteMessage(id);
 
     }
