@@ -44,9 +44,10 @@ public class DataManager {
      * @param id the id of the user
      */
     public void createNewUser(final String id) throws SQLException {
-        usersDao.createUser(id);
-        System.out.println(messagesDao.getAllMessagesId());
-        messageDataDao.createMessageDataForNewUser(id,messagesDao.getAllMessagesId());
+        if(usersDao.getUserById(id)==null){
+            usersDao.createUser(id);
+            messageDataDao.createMessageDataForNewUser(id,messagesDao.getAllMessagesId());
+        }
     }
 
     /**
