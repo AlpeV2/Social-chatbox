@@ -32,12 +32,10 @@ public class DataManager {
     /**
      * Default constructor for DataManager.
      */
-    public DataManager() {
+    public DataManager() throws SQLException {
         this.usersDao = new UserSQL();
         this.messagesDao = new MessageSQL();
         this.messageDataDao = new MessageDataSQL();
-        this.createUser("foo");
-        this.createUser("bar");
     }
 
     /**
@@ -45,8 +43,10 @@ public class DataManager {
      *
      * @param id the id of the user
      */
-    public void createUser(final String id) {
+    public void createNewUser(final String id) throws SQLException {
         usersDao.createUser(id);
+        System.out.println(messagesDao.getAllMessagesId());
+        messageDataDao.createMessageDataForNewUser(id,messagesDao.getAllMessagesId());
     }
 
     /**

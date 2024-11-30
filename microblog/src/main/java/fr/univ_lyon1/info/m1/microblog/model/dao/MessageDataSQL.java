@@ -83,6 +83,26 @@ public class MessageDataSQL {
         }
     }
 
+
+    public void createMessageDataForNewUser(final String id,ArrayList<Integer> listIdMessage) throws SQLException {
+            String sql = "INSERT INTO messageData (idUser, idMessage, isBookmarked, score) "
+                    + "VALUES(?, ?, ?, ?)";
+            try (Connection conn = this.connect();
+                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                for(int i : listIdMessage){
+                    pstmt.setString(1, id);
+                    pstmt.setInt(2, i);
+                    pstmt.setBoolean(3, false);
+                    pstmt.setInt(4, -1);
+                    pstmt.executeUpdate();
+                }
+            }catch (SQLException e) {
+                System.out.println(e.getMessage());
+            }
+    }
+
+
+
     /**
      * Get all MessageData for one user.
      *

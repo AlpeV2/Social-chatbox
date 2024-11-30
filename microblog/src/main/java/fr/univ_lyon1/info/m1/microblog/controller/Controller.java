@@ -33,7 +33,7 @@ public class Controller {
      *
      * @param y is the application.
      */
-    public Controller(final Y y) throws IOException {
+    public Controller(final Y y) throws IOException, SQLException {
         this.model = y;
         this.interfaceDao = new DataManager();
     }
@@ -42,18 +42,14 @@ public class Controller {
         return model.getAllSortingStartegy();
     }
 
-    /*public void changeSorting (final User u, final SortingStrategy sortingStrategy ) {
-        model.changeSorting(u,sortingStrategy);
-    }*/
 
     /**
      * Create a user.
      *
      * @param id the id of the user
      */
-    public void createUser(final String id) {
-        interfaceDao.createUser(id);
-        //model.update();
+    public void createNewUser(final String id) throws SQLException {
+        interfaceDao.createNewUser(id);
     }
 
     /**
@@ -70,11 +66,6 @@ public class Controller {
             model.update();
         }
 
-    }
-
-    public void delete(final int id) {
-        interfaceDao.delete(id);
-        model.update();
     }
 
 
