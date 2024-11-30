@@ -12,9 +12,7 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -166,6 +164,52 @@ public final class JfxView implements Observer {
     private VBox createMessageWidget(final Message m, final MessageData d, final User user) {
         VBox msgBox = new VBox();
 
+        HBox authorButtonBox = new HBox();
+        HBox authorBox = new HBox();
+        HBox buttonBox = new HBox();
+
+        final Label labelAuthor = new Label("@"+m.getIdUser());
+        labelAuthor.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
+        authorBox.getChildren().add(labelAuthor);
+
+        String bookmarkText;
+        boolean bookmarked = d.isBookmarked();
+        if (bookmarked) {
+            bookmarkText = "⭐";
+        } else {
+            bookmarkText = "Bookmark";
+        }
+        Button bookButton = new Button(bookmarkText);
+        bookButton.setOnAction(e -> {
+            if (bookButton.getText().equals("Bookmark")) {
+                controller.bookmark(true, d, user);
+                bookButton.setText("⭐");
+                //bookButton.setStyle("-fx-text-fill: yellow;");
+            } else {
+                controller.bookmark(false, d, user);
+                bookButton.setText("Bookmark");
+                //bookButton.setStyle("-fx-text-fill: black;");
+            }
+        });
+        buttonBox.getChildren().add(bookButton);
+
+        if (m.getIdUser().equals(user.getId())) {
+            Button deleteButton = new Button("x");
+            deleteButton.setStyle("-fx-text-fill: red;");
+            deleteButton.setOnAction(e -> {
+                controller.deleteMessage(d.getMessageId());
+            });
+            buttonBox.getChildren().add(deleteButton);
+        }
+
+        authorButtonBox.getChildren().add(authorBox);
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        authorButtonBox.getChildren().add(spacer);
+        authorButtonBox.getChildren().add(buttonBox);
+
+        msgBox.getChildren().add(authorButtonBox);
+
         final Label label = new Label(m.getContent());
         msgBox.getChildren().add(label);
 
@@ -174,45 +218,13 @@ public final class JfxView implements Observer {
         SimpleDateFormat format = new SimpleDateFormat("dd-MM-yyyy");
         String dateformat = format.format(da);
 
-        final Label date = new Label("Date : " + dateformat);
+        final Label date = new Label(dateformat);
         date.setTextFill(Color.LIGHTGRAY);
         msgBox.getChildren().add(date);
 
-        final Label score = new Label("Score : " + d.getScore());
+        /*final Label score = new Label("Score : " + d.getScore());
         score.setTextFill(Color.LIGHTGRAY);
-        msgBox.getChildren().add(score);
-
-        HBox buttonsBox = new HBox(100);
-
-        String bookmarkText;
-        boolean bookmarked = d.isBookmarked();
-        if (bookmarked) {
-            buttonsBox.setSpacing(210);
-            bookmarkText = "⭐";
-        } else {
-            bookmarkText = "Click to bookmark";
-        }
-        Button bookButton = new Button(bookmarkText);
-        bookButton.setOnAction(e -> {
-            if (bookButton.getText().equals("Click to bookmark")) {
-                controller.bookmark(true, d, user);
-                bookButton.setText("⭐");
-            } else {
-                controller.bookmark(false, d, user);
-                bookButton.setText("Click to bookmark");
-            }
-        });
-        buttonsBox.getChildren().add(bookButton);
-
-        if (m.getIdUser().equals(user.getId())) {
-            Button deleteButton = new Button("x");
-            deleteButton.setOnAction(e -> {
-                controller.deleteMessage(d.getMessageId());
-            });
-            buttonsBox.getChildren().add(deleteButton);
-        }
-
-        msgBox.getChildren().add(buttonsBox);
+        msgBox.getChildren().add(score);*/
 
         msgBox.setStyle(MSG_STYLE);
         return msgBox;
