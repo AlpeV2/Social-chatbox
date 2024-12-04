@@ -1,7 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
-import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingDate;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
 
 import java.util.List;
 

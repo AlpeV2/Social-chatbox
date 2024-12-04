@@ -1,8 +1,8 @@
 package fr.univ_lyon1.info.m1.microblog;
 
-import fr.univ_lyon1.info.m1.microblog.controller.Controller;
+import fr.univ_lyon1.info.m1.microblog.controller.AuthentificationController;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
-import fr.univ_lyon1.info.m1.microblog.view.JfxView;
+import fr.univ_lyon1.info.m1.microblog.view.AuthentificationView;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -17,13 +17,16 @@ public class App extends Application {
     @Override
     public void start(final Stage stage) throws Exception {
         final Y y = new Y();
-        final Controller c = new Controller(y);
+        //final Controller c = new Controller(y);
+        final AuthentificationController auth = new AuthentificationController(y);
 
         final int width = 600;
         final int height = 600;
-        JfxView v = new JfxView(y, c, stage, width, height);
+        //JfxView v = new JfxView(y, c, stage, width, height);
         //JfxView v2 = new JfxView(y, c, new Stage(), width, height);
-        c.update();
+        //c.update();
+        AuthentificationView v_auth = new AuthentificationView(stage, auth, width, height);
+        //MainView v = new MainView(y, c, stage, width, height);
     }
 
     /**

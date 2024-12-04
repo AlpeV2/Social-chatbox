@@ -3,7 +3,8 @@ package fr.univ_lyon1.info.m1.microblog.model;
 import fr.univ_lyon1.info.m1.microblog.model.dao.MessageDataSQL;
 import fr.univ_lyon1.info.m1.microblog.model.dao.MessageSQL;
 import fr.univ_lyon1.info.m1.microblog.model.dao.UserSQL;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
+
 
 import java.sql.SQLException;
 import java.util.List;
@@ -43,11 +44,13 @@ public class DataManager {
      *
      * @param id the id of the user
      */
-    public void createNewUser(final String id) throws SQLException {
-        if(usersDao.getUserById(id)==null){
-            usersDao.createUser(id);
-            messageDataDao.createMessageDataForNewUser(id,messagesDao.getAllMessagesId());
+    public User createNewUser(final String id, final String password) {
+        if (usersDao.getUserById(id) == null) {
+            User u = usersDao.createUser(id, password);
+            messageDataDao.createMessageDataForNewUser(id, messagesDao.getAllMessagesId());
+            return u;
         }
+        return null;
     }
 
     /**
@@ -64,10 +67,8 @@ public class DataManager {
         }
     }
 
-    public void delete(final int id) {
-        messageDataDao.deleteMessageData(id);
-        messagesDao.deleteMessage(id);
-
+    public User getUserByIdAndPassword(final String idUser, final String password) {
+        return usersDao.getUserByIdAndPassword(idUser, password);
     }
 
     /**
@@ -92,9 +93,9 @@ public class DataManager {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy ) throws SQLException {
+    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy) throws SQLException {
         return u.sortMessages(messageDataDao.getMessageDataForUser(u.getId()),
-                              messagesDao.getAllMessages(),sortingStrategy);
+                messagesDao.getAllMessages(), sortingStrategy);
     }
 
     /**

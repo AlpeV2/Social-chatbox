@@ -2,12 +2,7 @@ package fr.univ_lyon1.info.m1.microblog.model.dao;
 
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -26,7 +21,6 @@ public class MessageDataSQL {
                     + "idUser TEXT NOT NULL, "
                     + "idMessage INTEGER, "
                     + "isBookmarked BOOLEAN, "
-                    + "score INTEGER, "
                     + "PRIMARY KEY (idUser, idMessage)"
                     + ");";
             stmt.execute(sql);
@@ -58,14 +52,13 @@ public class MessageDataSQL {
      * @param userId    the id of the User
      */
     public void createMessageData(final int messageId, final String userId) {
-        String sql = "INSERT INTO messageData (idUser, idMessage, isBookmarked, score) "
-                + "VALUES(?, ?, ?, ?)";
+        String sql = "INSERT INTO messageData (idUser, idMessage, isBookmarked) "
+                + "VALUES(?, ?, ?)";
         try (Connection conn = this.connect();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, userId);
             pstmt.setInt(2, messageId);
             pstmt.setBoolean(3, false);
-            pstmt.setInt(4, -1);
             pstmt.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -84,23 +77,21 @@ public class MessageDataSQL {
     }
 
 
-    public void createMessageDataForNewUser(final String id,ArrayList<Integer> listIdMessage) throws SQLException {
-            String sql = "INSERT INTO messageData (idUser, idMessage, isBookmarked, score) "
-                    + "VALUES(?, ?, ?, ?)";
-            try (Connection conn = this.connect();
-                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
-                for(int i : listIdMessage){
-                    pstmt.setString(1, id);
-                    pstmt.setInt(2, i);
-                    pstmt.setBoolean(3, false);
-                    pstmt.setInt(4, -1);
-                    pstmt.executeUpdate();
-                }
-            }catch (SQLException e) {
-                System.out.println(e.getMessage());
+    public void createMessageDataForNewUser(final String id, ArrayList<Integer> listIdMessage) {
+        String sql = "INSERT INTO messageData (idUser, idMessage, isBookmarked) "
+                + "VALUES(?, ?, ?)";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            for (int i : listIdMessage) {
+                pstmt.setString(1, id);
+                pstmt.setInt(2, i);
+                pstmt.setBoolean(3, false);
+                pstmt.executeUpdate();
             }
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
     }
-
 
 
     /**
@@ -111,7 +102,7 @@ public class MessageDataSQL {
      */
     public List<MessageData> getMessageDataForUser(final String id) throws SQLException {
         List<MessageData> userMessages = new ArrayList<>();
-        String sql = "SELECT idUser, idMessage, isBookmarked, score FROM "
+        String sql = "SELECT idUser, idMessage, isBookmarked FROM "
                 + "messageData WHERE idUser = ?";
 
         try (Connection conn = this.connect();
@@ -123,8 +114,7 @@ public class MessageDataSQL {
                     userMessages.add(new MessageData(
                             rs.getInt("idMessage"),
                             rs.getString("idUser"),
-                            rs.getBoolean("isBookmarked"),
-                            rs.getInt("score"))
+                            rs.getBoolean("isBookmarked"))
                     );
                 }
             }
@@ -143,7 +133,7 @@ public class MessageDataSQL {
      */
     public Optional<MessageData> getOneMessageData(final int messageId,
                                                    final String userId) {
-        String sql = "SELECT idUser, idMessage, isBookmarked, score FROM messageData "
+        String sql = "SELECT idUser, idMessage, isBookmarked FROM messageData "
                 + "WHERE idUser = ? AND idMessage = ?";
 
         try (Connection conn = this.connect();
@@ -155,8 +145,7 @@ public class MessageDataSQL {
                 MessageData messageData = new MessageData(
                         rs.getInt("idMessage"),
                         rs.getString("idUser"),
-                        rs.getBoolean("isBookmarked"),
-                        rs.getInt("score")
+                        rs.getBoolean("isBookmarked")
                 );
                 return Optional.of(messageData);
             } else {

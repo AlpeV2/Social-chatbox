@@ -1,4 +1,4 @@
-package fr.univ_lyon1.info.m1.microblog.model.strategy;
+package fr.univ_lyon1.info.m1.microblog.model.strategy.sorting;
 
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;

@@ -1,13 +1,11 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
-import fr.univ_lyon1.info.m1.microblog.controller.Controller;
+import fr.univ_lyon1.info.m1.microblog.controller.MainController;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingBookmark;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingDate;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -23,20 +21,14 @@ import java.util.*;
 /**
  * Main class of the View (GUI) of the application.
  */
-public final class JfxView implements Observer {
+public final class MainView implements Observer {
 
     /**
      * Represents the controller.
      */
-    private Controller controller;
+    private MainController controller;
 
-    /**
-     * Represents the message of the users.
-     */
-    private HBox users;
-
-
-    private final Map<User,SortingStrategy> userSortingStrategies = new HashMap<>(); // a modifier
+    private VBox root;
 
     /**
      * Represents the message numbers of the message.
@@ -66,24 +58,28 @@ public final class JfxView implements Observer {
      * @param width  set the widht
      * @param height set the height
      */
-    public JfxView(final Y y, final Controller c, final Stage stage,
-                   final int width, final int height) {
+    public MainView(final Y y, final MainController c, final Stage stage,
+                    final int width, final int height) {
         stage.setTitle("Y Microblogging");
 
         this.controller = c;
 
-        final VBox root = new VBox(10);
+        root = new VBox(10);
 
         // final Pane search = createSearchWidget();
         // root.getChildren().add(search);
 
-        users = new HBox(box);
-        root.getChildren().add(users);
+        //users = new HBox(box);
+        //root.getChildren().add(users);
 
         createUsersPanes();
 
         y.addObserver(this);
-
+        try {
+            sortMessages();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
         // Everything's ready: add it to the scene and display it
         final Scene scene = new Scene(root, width, height);
         stage.setScene(scene);
@@ -94,60 +90,57 @@ public final class JfxView implements Observer {
      * Create the pane containing all user's.
      */
     public void createUsersPanes() {
-        users.getChildren().clear();
-        for (User u : controller.getUsers()) {
-            ScrollPane p = new ScrollPane();
-            VBox userBox = new VBox();
-            p.setMinWidth(minwidth);
-            p.setContent(userBox);
-            users.getChildren().add(p);
+        root.getChildren().clear();
+        User u = controller.getUserFromSession();
+        ScrollPane p = new ScrollPane();
+        VBox userBox = new VBox();
+        p.setMinWidth(minwidth);
+        p.setContent(userBox);
+        root.getChildren().add(p);
 
-            ComboBox<SortingStrategy> sortingStrategies = new ComboBox<>();
-            sortingStrategies.getItems().addAll(
-                    controller.getAllSortingStrategy()
-            );
-            sortingStrategies.getSelectionModel().selectFirst();
-            sortingStrategies.setOnAction(event -> {
-                SortingStrategy selected = sortingStrategies.getValue();
-                if (selected != null) {
-                    try {
-                        userSortingStrategies.put(u,selected);
-                        sortMessages();
-                    } catch (SQLException e) {
-                        throw new RuntimeException(e);
-                    }
+        ComboBox<SortingStrategy> sortingStrategies = new ComboBox<>();
+        sortingStrategies.getItems().addAll(
+                controller.getAllSortingStrategy()
+        );
+        sortingStrategies.getSelectionModel().selectFirst();
+        sortingStrategies.setOnAction(event -> {
+            SortingStrategy selected = sortingStrategies.getValue();
+            if (selected != null) {
+                try {
+                    controller.setSortingStrategy(selected);
+                    sortMessages();
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
                 }
-            });
-            userSortingStrategies.put(u,sortingStrategies.getValue());
+            }
+        });
 
-            VBox userMsgBox = new VBox();
-            Label userID = new Label(u.getId());
+        VBox userMsgBox = new VBox();
+        Label userID = new Label(u.getId());
 
-            Pane textBox = createInputWidget(u);
+        Pane textBox = createInputWidget(u);
 
-            userBox.getChildren().addAll(userID, sortingStrategies, userMsgBox, textBox);
-        }
+        userBox.getChildren().addAll(userID, sortingStrategies, userMsgBox, textBox);
     }
 
     void setMessageList(final List<MessageData> messagesData,
                         final User user) {
         if (!messagesData.isEmpty()) {
-            for (Node u : users.getChildren()) {
-                ScrollPane scroll = (ScrollPane) u;
-                VBox userBox = (VBox) scroll.getContent();
-                Label userID = (Label) userBox.getChildren().get(0);
-                if (userID.getText().equals(user.getId())) {
-                    VBox userMsg = (VBox) userBox.getChildren().get(2);
-                    userMsg.getChildren().clear();
-                    for (MessageData m : messagesData) {
-                        Message mess = controller.getMessageById(m.getMessageId());
-                        if (controller.unauthorizedWords(mess)) {
-                            continue;
-                        }
-                        userMsg.getChildren().add(createMessageWidget(mess, m, user));
+            Node u = root.getChildren().get(0);
+            ScrollPane scroll = (ScrollPane) u;
+            VBox userBox = (VBox) scroll.getContent();
+            Label userID = (Label) userBox.getChildren().get(0);
+            if (userID.getText().equals(user.getId())) {
+                VBox userMsg = (VBox) userBox.getChildren().get(2);
+                userMsg.getChildren().clear();
+                for (MessageData m : messagesData) {
+                    Message mess = controller.getMessageById(m.getMessageId());
+                    if (controller.unauthorizedWords(mess)) {
+                        continue;
                     }
-                    break;
+                    userMsg.getChildren().add(createMessageWidget(mess, m, user));
                 }
+                //break;
             }
         }
     }
@@ -168,7 +161,7 @@ public final class JfxView implements Observer {
         HBox authorBox = new HBox();
         HBox buttonBox = new HBox();
 
-        final Label labelAuthor = new Label("@"+m.getIdUser());
+        final Label labelAuthor = new Label("@" + m.getIdUser());
         labelAuthor.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
         authorBox.getChildren().add(labelAuthor);
 
@@ -222,9 +215,9 @@ public final class JfxView implements Observer {
         date.setTextFill(Color.LIGHTGRAY);
         msgBox.getChildren().add(date);
 
-        /*final Label score = new Label("Score : " + d.getScore());
+        final Label score = new Label("Score : " + d.getScore());
         score.setTextFill(Color.LIGHTGRAY);
-        msgBox.getChildren().add(score);*/
+        msgBox.getChildren().add(score);
 
         msgBox.setStyle(MSG_STYLE);
         return msgBox;
@@ -250,9 +243,8 @@ public final class JfxView implements Observer {
     }
 
     private void sortMessages() throws SQLException {
-        for (User u : controller.getUsers()) {
-            setMessageList(controller.sortMessage(u,userSortingStrategies.get(u)), u);
-        }
+        User u = controller.getUserFromSession();
+        setMessageList(controller.sortMessage(u, controller.getSortingStrategy()), u);
     }
 
     @Override

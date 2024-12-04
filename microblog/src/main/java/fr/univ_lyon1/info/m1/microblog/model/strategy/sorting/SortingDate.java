@@ -1,4 +1,4 @@
-package fr.univ_lyon1.info.m1.microblog.model.strategy;
+package fr.univ_lyon1.info.m1.microblog.model.strategy.sorting;
 
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
@@ -24,7 +24,7 @@ public class SortingDate implements SortingStrategy {
         return sortedMessageDataList;
     }
 
-    public String toString(){
+    public String toString() {
         return "Date sorting";
     }
 }

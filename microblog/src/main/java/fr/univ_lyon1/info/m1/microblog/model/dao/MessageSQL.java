@@ -2,14 +2,8 @@ package fr.univ_lyon1.info.m1.microblog.model.dao;
 
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import java.sql.*;
 import java.util.ArrayList;
-import java.sql.Date;
 
 /**
  * The DAO for Message.
@@ -53,7 +47,7 @@ public class MessageSQL {
      * Add a message in the database.
      *
      * @param content the content of the message.
-     * @param user       the user id that publish the message.
+     * @param user    the user id that publish the message.
      */
     public Message createMessage(final String content, final String user) {
         String sql = "INSERT INTO message (content, idUser, date, idMessage) VALUES(?, ?, ?, ?)";
@@ -144,7 +138,7 @@ public class MessageSQL {
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             ResultSet rs = pstmt.executeQuery();
             while (rs.next()) {
-                    messages.add(rs.getInt("idMessage"));
+                messages.add(rs.getInt("idMessage"));
             }
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -155,8 +149,8 @@ public class MessageSQL {
     /**
      * Get a message from the database.
      *
-     * @return the message
      * @param id the id of the message
+     * @return the message
      */
     public Message getMessageById(final int id) {
         String sql = "SELECT * FROM message WHERE idMessage=?";

@@ -1,22 +1,16 @@
 package fr.univ_lyon1.info.m1.microblog.controller;
-import fr.univ_lyon1.info.m1.microblog.model.DataManager;
-import fr.univ_lyon1.info.m1.microblog.model.MessageData;
-import fr.univ_lyon1.info.m1.microblog.model.User;
-import fr.univ_lyon1.info.m1.microblog.model.Y;
-import fr.univ_lyon1.info.m1.microblog.model.Message;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingBookmark;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingDate;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.SortingStrategy;
+
+import fr.univ_lyon1.info.m1.microblog.model.*;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Controller of the application.
  */
-public class Controller {
+public class MainController {
 
     /**
      * Represents the model.
@@ -33,23 +27,13 @@ public class Controller {
      *
      * @param y is the application.
      */
-    public Controller(final Y y) throws IOException, SQLException {
+    public MainController(final Y y) throws IOException, SQLException {
         this.model = y;
         this.interfaceDao = new DataManager();
     }
 
-    public List<SortingStrategy> getAllSortingStrategy () {
+    public List<SortingStrategy> getAllSortingStrategy() {
         return model.getAllSortingStartegy();
-    }
-
-
-    /**
-     * Create a user.
-     *
-     * @param id the id of the user
-     */
-    public void createNewUser(final String id) throws SQLException {
-        interfaceDao.createNewUser(id);
     }
 
     /**
@@ -59,9 +43,8 @@ public class Controller {
      * @param u       the user that publish the message.
      */
     public void publish(final String content, final User u) {
-        Message test = new Message(content,"test",99);
-        if(!unauthorizedWords(test))
-        {
+        Message test = new Message(content, "test", 99);
+        if (!unauthorizedWords(test)) {
             interfaceDao.publish(content, u);
             model.update();
         }
@@ -91,7 +74,7 @@ public class Controller {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy ) throws SQLException {
+    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy) throws SQLException {
         return interfaceDao.sortMessage(u, sortingStrategy);
     }
 
@@ -119,10 +102,22 @@ public class Controller {
         return interfaceDao.getMessageById(id);
     }
 
+    public User getUserFromSession() {
+        return model.getUser();
+    }
+
     /**
      * Update the view.
      */
     public void update() {
         model.update();
+    }
+
+    public void setSortingStrategy(final SortingStrategy selected) {
+        model.setSortingStrategy(selected);
+    }
+
+    public SortingStrategy getSortingStrategy() {
+        return model.getSortingStrategy();
     }
 }

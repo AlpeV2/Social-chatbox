@@ -14,7 +14,7 @@ package fr.univ_lyon1.info.m1.microblog.model;
 //import org.junit.jupiter.api.Test;
 
 /**
- *  Test message list manipulations.
+ * Test message list manipulations.
  */
 public class MessageUserDataTest {
     /*@Test

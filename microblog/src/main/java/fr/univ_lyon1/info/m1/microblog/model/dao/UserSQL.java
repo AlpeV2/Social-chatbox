@@ -1,14 +1,9 @@
 package fr.univ_lyon1.info.m1.microblog.model.dao;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.util.ArrayList;
-
 import fr.univ_lyon1.info.m1.microblog.model.User;
+
+import java.sql.*;
+import java.util.ArrayList;
 
 /**
  * The DAO for User.
@@ -21,7 +16,8 @@ public class UserSQL {
     public UserSQL() {
         try (Connection conn = this.connect(); Statement stmt = conn.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS user ("
-                    + "idUser TEXT PRIMARY KEY"
+                    + "idUser TEXT PRIMARY KEY,"
+                    + "password TEXT NOT NULL "
                     + ");";
             stmt.execute(sql);
         } catch (SQLException e) {
@@ -50,22 +46,25 @@ public class UserSQL {
      *
      * @param id the id of the user
      */
-    public void createUser(final String id) {
+    public User createUser(final String id, final String password) {
         String verifSql = "SELECT idUser FROM user WHERE idUser = ?";
-        String insertSql = "INSERT INTO user (idUser) VALUES(?)";
+        String insertSql = "INSERT INTO user (idUser,password) VALUES(?, ?)";
         try (Connection conn = this.connect();
              PreparedStatement checkStmt = conn.prepareStatement(verifSql);
              PreparedStatement insertStmt = conn.prepareStatement(insertSql)) {
             checkStmt.setString(1, id);
             ResultSet rs = checkStmt.executeQuery();
             if (rs.next()) {
-                return;
+                return null;
             }
             insertStmt.setString(1, id);
+            insertStmt.setString(2, password);
             insertStmt.executeUpdate();
+            return getUserById(id);
         } catch (SQLException e) {
             System.out.println("Erreur lors de la création de l'utilisateur : " + e.getMessage());
         }
+        return null;
     }
 
     /**
@@ -79,6 +78,31 @@ public class UserSQL {
         try (Connection conn = this.connect();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, id);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return new User(rs.getString("idUser"));
+            } else {
+                return null;
+            }
+        } catch (SQLException e) {
+            System.out.println("Erreur lors de la récupération de l'utilisateur : "
+                    + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Get on user from his id.
+     *
+     * @param id the id of the user
+     * @return the user
+     */
+    public User getUserByIdAndPassword(final String id, final String password) {
+        String sql = "SELECT idUser, password FROM user WHERE idUser = ? AND password = ?";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, id);
+            pstmt.setString(2, password);
             ResultSet rs = pstmt.executeQuery();
             if (rs.next()) {
                 return new User(rs.getString("idUser"));

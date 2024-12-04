@@ -15,11 +15,10 @@ public class MessageData {
      * Constructor for MessageData.
      */
     public MessageData(final int messageId, final String userId,
-                       final boolean isBookm, final int s) {
+                       final boolean isBookm) {
         this.userId = userId;
         this.messageId = messageId;
         this.isBookmarked = isBookm;
-        this.score = s;
     }
 
     /**
