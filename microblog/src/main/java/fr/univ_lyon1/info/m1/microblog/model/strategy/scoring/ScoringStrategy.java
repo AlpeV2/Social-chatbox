@@ -10,4 +10,5 @@ public interface ScoringStrategy {
     public void computeScores(final List<MessageData> messagesDataList,
                               final List<Message> messages);
 
+    public String toString();
 }

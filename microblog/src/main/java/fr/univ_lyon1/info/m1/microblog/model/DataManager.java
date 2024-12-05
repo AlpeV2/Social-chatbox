@@ -3,6 +3,7 @@ package fr.univ_lyon1.info.m1.microblog.model;
 import fr.univ_lyon1.info.m1.microblog.model.dao.MessageDataSQL;
 import fr.univ_lyon1.info.m1.microblog.model.dao.MessageSQL;
 import fr.univ_lyon1.info.m1.microblog.model.dao.UserSQL;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
 
 
@@ -93,8 +94,8 @@ public class DataManager {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy) throws SQLException {
-        return u.sortMessages(messageDataDao.getMessageDataForUser(u.getId()),
+    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy, List<MessageData> messagesData) throws SQLException {
+        return u.sortMessages(messagesData,
                 messagesDao.getAllMessages(), sortingStrategy);
     }
 
@@ -122,4 +123,13 @@ public class DataManager {
         messagesDao.deleteMessage(id);
     }
 
+    public List<MessageData> computeScore (final User u, final ScoringStrategy strategy) {
+        try {
+            List<MessageData> md = messageDataDao.getMessageDataForUser(u.getId());
+            strategy.computeScores(md, messagesDao.getAllMessages());
+            return md;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

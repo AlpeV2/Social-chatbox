@@ -1,6 +1,7 @@
 package fr.univ_lyon1.info.m1.microblog.controller;
 
 import fr.univ_lyon1.info.m1.microblog.model.*;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
 
 import java.io.IOException;
@@ -36,6 +37,12 @@ public class MainController {
         return model.getAllSortingStartegy();
     }
 
+    public List<ScoringStrategy> getAllScoringStrategy() {
+        return model.getAllScoringStrategy();
+    }
+
+
+
     /**
      * Publish a message.
      *
@@ -43,18 +50,10 @@ public class MainController {
      * @param u       the user that publish the message.
      */
     public void publish(final String content, final User u) {
-        Message test = new Message(content, "test", 99);
-        if (!unauthorizedWords(test)) {
             interfaceDao.publish(content, u);
             model.update();
-        }
-
     }
 
-
-    public boolean unauthorizedWords(final Message d) {
-        return d.bannedContent(d.getContent());
-    }
 
     /**
      * Bookmark a message.
@@ -74,8 +73,8 @@ public class MainController {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy) throws SQLException {
-        return interfaceDao.sortMessage(u, sortingStrategy);
+    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy, List<MessageData> messagesData) throws SQLException {
+        return interfaceDao.sortMessage(u, sortingStrategy, messagesData);
     }
 
     public void deleteMessage(final int id) {
@@ -119,5 +118,17 @@ public class MainController {
 
     public SortingStrategy getSortingStrategy() {
         return model.getSortingStrategy();
+    }
+
+    public void setScoringStrategy(final ScoringStrategy selected) {
+        model.setScoringStrategy(selected);
+    }
+
+    public ScoringStrategy getScoringStrategy() {
+        return model.getScoringStrategy();
+    }
+
+    public List<MessageData> computeScore (final User u, final ScoringStrategy strategy) {
+        return interfaceDao.computeScore(u, strategy);
     }
 }

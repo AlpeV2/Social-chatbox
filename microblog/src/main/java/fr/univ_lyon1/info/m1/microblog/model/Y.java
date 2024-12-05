@@ -1,6 +1,9 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
 import fr.univ_lyon1.info.m1.microblog.model.session.Context;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringWords;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringDate;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingBookmark;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingDate;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
@@ -17,6 +20,10 @@ public class Y extends Observable {
 
     public List<SortingStrategy> getAllSortingStartegy() {
         return List.of(new SortingDate(), new SortingBookmark());
+    }
+
+    public List<ScoringStrategy> getAllScoringStrategy() {
+        return List.of(new ScoringDate(), new ScoringWords());
     }
 
     public void setSessionContext(Context sessionContext) {
@@ -41,5 +48,13 @@ public class Y extends Observable {
 
     public SortingStrategy getSortingStrategy() {
         return sessionContext.getSortingStrategy();
+    }
+
+    public void setScoringStrategy(final ScoringStrategy selected) {
+        this.sessionContext.setScoringStrategy(selected);
+    }
+
+    public ScoringStrategy getScoringStrategy() {
+        return sessionContext.getScoringStrategy();
     }
 }

@@ -5,6 +5,7 @@ import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
 import javafx.scene.Node;
 import javafx.scene.Scene;
@@ -98,10 +99,14 @@ public final class MainView implements Observer {
         p.setContent(userBox);
         root.getChildren().add(p);
 
+        HBox strategies = new HBox();
+
         ComboBox<SortingStrategy> sortingStrategies = new ComboBox<>();
         sortingStrategies.getItems().addAll(
                 controller.getAllSortingStrategy()
         );
+        System.out.println(controller.getAllSortingStrategy());
+
         sortingStrategies.getSelectionModel().selectFirst();
         sortingStrategies.setOnAction(event -> {
             SortingStrategy selected = sortingStrategies.getValue();
@@ -115,13 +120,36 @@ public final class MainView implements Observer {
             }
         });
 
+        ComboBox<ScoringStrategy> scoringStrategies = new ComboBox<>();
+        scoringStrategies.getItems().addAll(
+                controller.getAllScoringStrategy()
+        );
+        System.out.println(controller.getAllScoringStrategy());
+
+        scoringStrategies.getSelectionModel().selectFirst();
+        scoringStrategies.setOnAction(event -> {
+            ScoringStrategy selected = scoringStrategies.getValue();
+            if (selected != null) {
+                try {
+                    controller.setScoringStrategy(selected);
+                    sortMessages();
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
+
+        strategies.getChildren().addAll(sortingStrategies,scoringStrategies);
+
         VBox userMsgBox = new VBox();
         Label userID = new Label(u.getId());
 
         Pane textBox = createInputWidget(u);
 
-        userBox.getChildren().addAll(userID, sortingStrategies, userMsgBox, textBox);
+        userBox.getChildren().addAll(userID, strategies, userMsgBox, textBox);
     }
+
+
 
     void setMessageList(final List<MessageData> messagesData,
                         final User user) {
@@ -135,8 +163,11 @@ public final class MainView implements Observer {
                 userMsg.getChildren().clear();
                 for (MessageData m : messagesData) {
                     Message mess = controller.getMessageById(m.getMessageId());
-                    if (controller.unauthorizedWords(mess)) {
-                        continue;
+
+
+                    if(m.getScore() == 0 )
+                    {
+                        //controller.deleteMessage(m.getMessageId());
                     }
                     userMsg.getChildren().add(createMessageWidget(mess, m, user));
                 }
@@ -244,7 +275,8 @@ public final class MainView implements Observer {
 
     private void sortMessages() throws SQLException {
         User u = controller.getUserFromSession();
-        setMessageList(controller.sortMessage(u, controller.getSortingStrategy()), u);
+        List<MessageData> md = controller.computeScore(u,controller.getScoringStrategy());
+        setMessageList(controller.sortMessage(u, controller.getSortingStrategy(), md), u);
     }
 
     @Override

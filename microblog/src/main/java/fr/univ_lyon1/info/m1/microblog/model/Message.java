@@ -80,14 +80,6 @@ public class Message {
         this.idUser = idUser;
     }
 
-    public boolean bannedContent(String content) {
-        String[] banneddWords = {"buzz", "lol"};
-        for (String word : banneddWords) {
-            if (content.toLowerCase().contains(word.toLowerCase())) {
-                return true;
-            }
-        }
-        return false;
-    }
+
 
 }
