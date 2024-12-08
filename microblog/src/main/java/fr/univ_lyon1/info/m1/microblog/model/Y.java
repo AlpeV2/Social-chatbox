@@ -4,9 +4,7 @@ import fr.univ_lyon1.info.m1.microblog.model.session.Context;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringWords;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringDate;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingBookmark;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingDate;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.*;
 
 import java.util.List;
 import java.util.Observable;
@@ -18,12 +16,14 @@ public class Y extends Observable {
 
     private Context sessionContext;
 
+    private SortingSearchBar sortingSearchBar = new SortingSearchBar();
+
     public List<SortingStrategy> getAllSortingStartegy() {
-        return List.of(new SortingDate(), new SortingBookmark());
+        return List.of(new SortingScore(), new SortingBookmark(), new SortingDate());
     }
 
     public List<ScoringStrategy> getAllScoringStrategy() {
-        return List.of(new ScoringDate(), new ScoringWords());
+        return List.of(new ScoringWords(), new ScoringDate());
     }
 
     public void setSessionContext(Context sessionContext) {
@@ -44,6 +44,11 @@ public class Y extends Observable {
 
     public void setSortingStrategy(final SortingStrategy selected) {
         this.sessionContext.setSortingStrategy(selected);
+    }
+
+    public void setSortingStrategy(final String s) {
+        sortingSearchBar.setResearch(s);
+        this.sessionContext.setSortingStrategy(sortingSearchBar);
     }
 
     public SortingStrategy getSortingStrategy() {

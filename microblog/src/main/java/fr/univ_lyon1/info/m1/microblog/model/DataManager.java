@@ -34,7 +34,7 @@ public class DataManager {
     /**
      * Default constructor for DataManager.
      */
-    public DataManager() throws SQLException {
+    public DataManager() {
         this.usersDao = new UserSQL();
         this.messagesDao = new MessageSQL();
         this.messageDataDao = new MessageDataSQL();
@@ -94,7 +94,7 @@ public class DataManager {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy, List<MessageData> messagesData) throws SQLException {
+    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy, List<MessageData> messagesData) {
         return u.sortMessages(messagesData,
                 messagesDao.getAllMessages(), sortingStrategy);
     }

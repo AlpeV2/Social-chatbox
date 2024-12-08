@@ -3,7 +3,9 @@ package fr.univ_lyon1.info.m1.microblog.model.session;
 import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringDate;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringWords;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingDate;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingScore;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
 
 public class Context {
@@ -13,8 +15,8 @@ public class Context {
 
     public Context(User user) {
         this.user = user;
-        this.sortingStrategy = new SortingDate();
-        this.scoringStrategy = new ScoringDate();
+        this.sortingStrategy = new SortingScore();
+        this.scoringStrategy = new ScoringWords();
     }
 
     public void setUser(User user) {

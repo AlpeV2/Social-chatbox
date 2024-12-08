@@ -28,7 +28,7 @@ public class MainController {
      *
      * @param y is the application.
      */
-    public MainController(final Y y) throws IOException, SQLException {
+    public MainController(final Y y) {
         this.model = y;
         this.interfaceDao = new DataManager();
     }
@@ -73,7 +73,7 @@ public class MainController {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy, List<MessageData> messagesData) throws SQLException {
+    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy, List<MessageData> messagesData) {
         return interfaceDao.sortMessage(u, sortingStrategy, messagesData);
     }
 
@@ -114,6 +114,10 @@ public class MainController {
 
     public void setSortingStrategy(final SortingStrategy selected) {
         model.setSortingStrategy(selected);
+    }
+
+    public void setSortingStrategy(final String s) {
+        model.setSortingStrategy(s);
     }
 
     public SortingStrategy getSortingStrategy() {
