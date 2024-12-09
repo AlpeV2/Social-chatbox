@@ -4,20 +4,28 @@ import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 
 import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.time.temporal.Temporal;
-import java.util.*;
+import java.util.Date;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Represent the class for the scoring by the date.
+ */
 public class ScoringDate implements ScoringStrategy {
 
+    /**
+     * Computes scores by the date of publish.
+     *
+     * @param messagesDataList
+     * @param messages
+     */
     public void computeScores(final List<MessageData> messagesDataList,
                               final List<Message> messages) {
         if (!messagesDataList.isEmpty() && !messages.isEmpty()) {
             LocalDateTime date = LocalDateTime.now();
             for (MessageData messageData : messagesDataList) {
                 for (Message message : messages) {
-                    if (message.getIdMessage()==messageData.getMessageId()) {
+                    if (message.getIdMessage() == messageData.getMessageId()) {
                         Date current = new Date();
                         int dateCalcul = (int) (current.getTime() - message.getDate().getTime());
                         int jour = (int) TimeUnit.MILLISECONDS.toDays(dateCalcul);
@@ -35,6 +43,12 @@ public class ScoringDate implements ScoringStrategy {
         }
     }
 
-    public String toString() {return "Date Scoring";}
+    /**
+     * Convert to string.
+     * @return
+     */
+    public String toString() {
+        return "Date Scoring";
+    }
 
 }

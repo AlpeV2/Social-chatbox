@@ -7,19 +7,29 @@ import fr.univ_lyon1.info.m1.microblog.model.User;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
+
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.*;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import javafx.scene.control.ScrollPane;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Observable;
 import java.util.Observer;
+
 
 /**
  * Main class of the View (GUI) of the application.
@@ -98,16 +108,23 @@ public final class MainView implements Observer {
         userBox.getChildren().addAll(userID, strategies, searchBox, userMsgBox, textBox);
     }
 
+    /**
+     * Create the search bar.
+     *
+     * @param strategies
+     * @return
+     */
     public Pane createSearchBar(final HBox strategies) {
         Pane searchBox = new HBox();
         TextArea searchBar = new TextArea();
         searchBar.setMaxSize(245, 5);
         searchBar.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER && e.isControlDown()) {
-                if(searchBar.getText().length() == 0) {
-                    controller.setSortingStrategy(((ComboBox<SortingStrategy>) strategies.getChildren().get(0)).getValue());
+                if (searchBar.getText().length() == 0) {
+                    controller.setSortingStrategy(((ComboBox<SortingStrategy>)
+                            strategies.getChildren().get(0)).getValue());
                     sortMessages();
-                }else {
+                } else {
                     controller.setSortingStrategy(searchBar.getText());
                     sortMessages();
                 }
@@ -115,10 +132,11 @@ public final class MainView implements Observer {
         });
         Button s = new Button("Search");
         s.setOnAction(e -> {
-            if(searchBar.getText().length() == 0) {
-                controller.setSortingStrategy(((ComboBox<SortingStrategy>) strategies.getChildren().get(0)).getValue());
+            if (searchBar.getText().length() == 0) {
+                controller.setSortingStrategy(((ComboBox<SortingStrategy>)
+                        strategies.getChildren().get(0)).getValue());
                 sortMessages();
-            }else {
+            } else {
                 controller.setSortingStrategy(searchBar.getText());
                 sortMessages();
             }
@@ -127,6 +145,10 @@ public final class MainView implements Observer {
         return searchBox;
     }
 
+    /**
+     * Create the strategy selector.
+     * @return
+     */
     public HBox createStrategySelector() {
         HBox strategies = new HBox();
 

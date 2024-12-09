@@ -68,6 +68,13 @@ public class DataManager {
         }
     }
 
+    /**
+     * Get the user by the Id and the password.
+     *
+     * @param idUser
+     * @param password
+     * @return the user
+     */
     public User getUserByIdAndPassword(final String idUser, final String password) {
         return usersDao.getUserByIdAndPassword(idUser, password);
     }
@@ -80,8 +87,8 @@ public class DataManager {
      * @param user       the user that bookmark the message.
      */
     public void bookmark(final boolean bookmarked, final MessageData d, final User user) {
-        Optional<MessageData> mData =
-                messageDataDao.getOneMessageData(d.getMessageId(), user.getId());
+        Optional<MessageData> mData = messageDataDao.getOneMessageData(d.getMessageId(),
+                user.getId());
         if (mData.isPresent()) {
             mData.get().setBookmarked(bookmarked);
             messageDataDao.setBookmarked(mData.get(), bookmarked);
@@ -94,9 +101,9 @@ public class DataManager {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy, List<MessageData> messagesData) {
-        return u.sortMessages(messagesData,
-                messagesDao.getAllMessages(), sortingStrategy);
+    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy,
+                                         final List<MessageData> messagesData) {
+        return u.sortMessages(messagesData, messagesDao.getAllMessages(), sortingStrategy);
     }
 
     /**
@@ -118,12 +125,24 @@ public class DataManager {
         return messagesDao.getMessageById(id);
     }
 
+    /**
+     * Delete the message.
+     *
+     * @param id
+     */
     public void deleteMessage(final int id) {
         messageDataDao.deleteMessageData(id);
         messagesDao.deleteMessage(id);
     }
 
-    public List<MessageData> computeScore (final User u, final ScoringStrategy strategy) {
+    /**
+     * Computes the score for each messages.
+     *
+     * @param u
+     * @param strategy
+     * @return the score of each messages.
+     */
+    public List<MessageData> computeScore(final User u, final ScoringStrategy strategy) {
         try {
             List<MessageData> md = messageDataDao.getMessageDataForUser(u.getId());
             strategy.computeScores(md, messagesDao.getAllMessages());

@@ -25,7 +25,7 @@ public class App extends Application {
         //JfxView v = new JfxView(y, c, stage, width, height);
         //JfxView v2 = new JfxView(y, c, new Stage(), width, height);
         //c.update();
-        AuthentificationView v_auth = new AuthentificationView(stage, auth, width, height);
+        AuthentificationView vauth = new AuthentificationView(stage, auth, width, height);
         //MainView v = new MainView(y, c, stage, width, height);
     }
 

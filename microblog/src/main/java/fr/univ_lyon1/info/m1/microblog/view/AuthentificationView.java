@@ -14,6 +14,9 @@ import javafx.stage.Stage;
 
 import java.sql.SQLException;
 
+/**
+ * Represents the authenticator for the view.
+ */
 public class AuthentificationView {
 
     private VBox root;
@@ -26,6 +29,15 @@ public class AuthentificationView {
     private int width;
     private int height;
 
+    /**
+     * The constructor for the class.
+     *
+     * @param s
+     * @param auth
+     * @param width
+     * @param height
+     * @throws SQLException
+     */
     public AuthentificationView(final Stage s, final AuthentificationController auth,
                                 final int width, final int height) throws SQLException {
         this.stage = s;
@@ -48,6 +60,11 @@ public class AuthentificationView {
         stage.show();
     }
 
+    /**
+     * Create input for the sign in.
+     *
+     * @return VBox
+     */
     public VBox createSignInInput() {
         VBox signInBox = new VBox();
 
@@ -83,12 +100,17 @@ public class AuthentificationView {
         signInBox.getChildren().addAll(boxIdUser, boxPassword);
 
         Button buttonConnect = new Button("Sign in");
-        buttonConnect.setOnAction(e -> trySignIn(textSignInIdUser.getText(), textSignInPassword.getText()));
+        buttonConnect.setOnAction(e -> trySignIn(textSignInIdUser.getText(),
+                textSignInPassword.getText()));
         signInBox.getChildren().add(buttonConnect);
 
         return signInBox;
     }
 
+    /**
+     * Create input for the login.
+     * @return VBox
+     */
     public VBox createLogInInput() {
         VBox logInBox = new VBox();
 
@@ -126,16 +148,27 @@ public class AuthentificationView {
         logInBox.getChildren().addAll(boxIdUser, boxPassword);
 
         Button buttonConnect = new Button("Log in");
-        buttonConnect.setOnAction(e -> tryLogIn(textLogInIdUser.getText(), textLogInPassword.getText()));
+        buttonConnect.setOnAction(e -> tryLogIn(textLogInIdUser.getText(),
+                textLogInPassword.getText()));
         logInBox.getChildren().add(buttonConnect);
 
         return logInBox;
     }
 
+    /**
+     * Try login the user.
+     * @param idUser
+     * @param password
+     */
     public void tryLogIn(final String idUser, final String password) {
         controller.tryLogIn(idUser, password, stage, width, height);
     }
 
+    /**
+     * Try to sign in the user.
+     * @param idUser
+     * @param password
+     */
     public void trySignIn(final String idUser, final String password) {
         controller.trySignIn(idUser, password, stage, width, height);
     }

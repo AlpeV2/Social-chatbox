@@ -4,7 +4,11 @@ import fr.univ_lyon1.info.m1.microblog.model.session.Context;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringWords;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringDate;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
-import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.*;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingBookmark;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingScore;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingSearchBar;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingDate;
 
 import java.util.List;
 import java.util.Observable;
@@ -26,7 +30,7 @@ public class Y extends Observable {
         return List.of(new ScoringWords(), new ScoringDate());
     }
 
-    public void setSessionContext(Context sessionContext) {
+    public void setSessionContext(final Context sessionContext) {
         this.sessionContext = sessionContext;
     }
 
@@ -42,10 +46,18 @@ public class Y extends Observable {
         notifyObservers();
     }
 
+    /**
+     * Set the sorting strategy on the context.
+     * @param selected
+     */
     public void setSortingStrategy(final SortingStrategy selected) {
         this.sessionContext.setSortingStrategy(selected);
     }
 
+    /**
+     * Set the sorting strategy for the search bar.
+     * @param s
+     */
     public void setSortingStrategy(final String s) {
         sortingSearchBar.setResearch(s);
         this.sessionContext.setSortingStrategy(sortingSearchBar);
@@ -55,6 +67,10 @@ public class Y extends Observable {
         return sessionContext.getSortingStrategy();
     }
 
+    /**
+     * Set the scoring strategy on the context.
+     * @param selected
+     */
     public void setScoringStrategy(final ScoringStrategy selected) {
         this.sessionContext.setScoringStrategy(selected);
     }

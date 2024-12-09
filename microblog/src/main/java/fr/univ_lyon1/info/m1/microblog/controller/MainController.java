@@ -1,11 +1,13 @@
 package fr.univ_lyon1.info.m1.microblog.controller;
 
-import fr.univ_lyon1.info.m1.microblog.model.*;
+import fr.univ_lyon1.info.m1.microblog.model.DataManager;
+import fr.univ_lyon1.info.m1.microblog.model.MessageData;
+import fr.univ_lyon1.info.m1.microblog.model.User;
+import fr.univ_lyon1.info.m1.microblog.model.Y;
+import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
 
-import java.io.IOException;
-import java.sql.SQLException;
 import java.util.List;
 
 /**
@@ -42,7 +44,6 @@ public class MainController {
     }
 
 
-
     /**
      * Publish a message.
      *
@@ -50,8 +51,8 @@ public class MainController {
      * @param u       the user that publish the message.
      */
     public void publish(final String content, final User u) {
-            interfaceDao.publish(content, u);
-            model.update();
+        interfaceDao.publish(content, u);
+        model.update();
     }
 
 
@@ -73,10 +74,16 @@ public class MainController {
      * @param u the user.
      * @return the list of MessageData sorted
      */
-    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy, List<MessageData> messagesData) {
+    public List<MessageData> sortMessage(final User u, final SortingStrategy sortingStrategy,
+                                         final List<MessageData> messagesData) {
         return interfaceDao.sortMessage(u, sortingStrategy, messagesData);
     }
 
+    /**
+     * Delete the messsage.
+     *
+     * @param id
+     */
     public void deleteMessage(final int id) {
         interfaceDao.deleteMessage(id);
         model.update();
@@ -112,27 +119,59 @@ public class MainController {
         model.update();
     }
 
+    /**
+     * Set the sorting strategy for the model.
+     *
+     * @param selected
+     */
     public void setSortingStrategy(final SortingStrategy selected) {
         model.setSortingStrategy(selected);
     }
 
+    /**
+     * Set the scoring strategy for the model.
+     *
+     * @param s
+     */
     public void setSortingStrategy(final String s) {
         model.setSortingStrategy(s);
     }
 
+    /**
+     * Get the sorting strategy of the model.
+     *
+     * @return
+     */
     public SortingStrategy getSortingStrategy() {
         return model.getSortingStrategy();
     }
 
+    /**
+     * Set the scoring strategy of the model.
+     *
+     * @param selected
+     */
     public void setScoringStrategy(final ScoringStrategy selected) {
         model.setScoringStrategy(selected);
     }
 
+    /**
+     * Get the scoring strategy of the model.
+     *
+     * @return
+     */
     public ScoringStrategy getScoringStrategy() {
         return model.getScoringStrategy();
     }
 
-    public List<MessageData> computeScore (final User u, final ScoringStrategy strategy) {
+    /**
+     * Compute the scoring message.
+     *
+     * @param u
+     * @param strategy
+     * @return the compute list of the message.
+     */
+    public List<MessageData> computeScore(final User u, final ScoringStrategy strategy) {
         return interfaceDao.computeScore(u, strategy);
     }
 }

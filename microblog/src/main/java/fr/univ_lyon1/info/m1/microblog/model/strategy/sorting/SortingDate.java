@@ -7,7 +7,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Represent the sorting date.
+ */
 public class SortingDate implements SortingStrategy {
+
+    /**
+     * Sort the message by the date of publish.
+     * @param messageDataList
+     * @param messageList
+     * @return
+     */
     public List<MessageData> sortMessages(final List<MessageData> messageDataList,
                                           final List<Message> messageList) {
         List<Message> sortedMessages = messageList.stream()
@@ -24,6 +34,10 @@ public class SortingDate implements SortingStrategy {
         return sortedMessageDataList;
     }
 
+    /**
+     * Convert to string.
+     * @return
+     */
     public String toString() {
         return "Date sorting";
     }

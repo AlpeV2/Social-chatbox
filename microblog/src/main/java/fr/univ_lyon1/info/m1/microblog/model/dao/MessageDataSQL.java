@@ -2,9 +2,15 @@ package fr.univ_lyon1.info.m1.microblog.model.dao;
 
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 
-import java.sql.*;
-import java.util.ArrayList;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.ResultSet;
+import java.sql.PreparedStatement;
+
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Optional;
 
 /**
@@ -65,7 +71,11 @@ public class MessageDataSQL {
         }
     }
 
-    public void deleteMessageData(int id) {
+    /**
+     * Delete the messageData on database.
+     * @param id
+     */
+    public void deleteMessageData(final int id) {
         String sql = "DELETE FROM messageData WHERE idMessage = ?";
         try (Connection conn = this.connect();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -76,8 +86,13 @@ public class MessageDataSQL {
         }
     }
 
-
-    public void createMessageDataForNewUser(final String id, ArrayList<Integer> listIdMessage) {
+    /**
+     * Create the messageData for the new user.
+     * @param id
+     * @param listIdMessage
+     */
+    public void createMessageDataForNewUser(final String id,
+                                            final ArrayList<Integer> listIdMessage) {
         String sql = "INSERT INTO messageData (idUser, idMessage, isBookmarked) "
                 + "VALUES(?, ?, ?)";
         try (Connection conn = this.connect();

@@ -5,9 +5,24 @@ import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 
 import java.util.List;
 
+/**
+ * Represent the interface of sorting.
+ */
 public interface SortingStrategy {
-    public List<MessageData> sortMessages(final List<MessageData> messageDataList,
-                                          final List<Message> messageList);
+    /**
+     * Sort the message by the strategy.
+     *
+     * @param messageDataList
+     * @param messageList
+     * @return
+     */
+    List<MessageData> sortMessages(List<MessageData> messageDataList,
+                                   List<Message> messageList);
 
-    public String toString();
+    /**
+     * Convert to string.
+     *
+     * @return
+     */
+    String toString();
 }

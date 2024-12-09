@@ -2,8 +2,16 @@ package fr.univ_lyon1.info.m1.microblog.model.dao;
 
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.ResultSet;
+import java.sql.PreparedStatement;
+import java.sql.Date;
+
 import java.util.ArrayList;
+
 
 /**
  * The DAO for Message.
@@ -67,7 +75,11 @@ public class MessageSQL {
         return message;
     }
 
-    public void deleteMessage(int id) {
+    /**
+     * Delete the message on the database.
+     * @param id
+     */
+    public void deleteMessage(final int id) {
         String sql = "DELETE FROM message WHERE idMessage = ?";
         try (Connection conn = this.connect();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -131,6 +143,10 @@ public class MessageSQL {
         return messages;
     }
 
+    /**
+     * Get all message Id on the database.
+     * @return the list of id
+     */
     public ArrayList<Integer> getAllMessagesId() {
         ArrayList<Integer> messages = new ArrayList<>();
         String sql = "SELECT idMessage FROM message";

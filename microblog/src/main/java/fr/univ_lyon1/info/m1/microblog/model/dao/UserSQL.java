@@ -2,8 +2,15 @@ package fr.univ_lyon1.info.m1.microblog.model.dao;
 
 import fr.univ_lyon1.info.m1.microblog.model.User;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.ResultSet;
+import java.sql.PreparedStatement;
+
 import java.util.ArrayList;
+
 
 /**
  * The DAO for User.

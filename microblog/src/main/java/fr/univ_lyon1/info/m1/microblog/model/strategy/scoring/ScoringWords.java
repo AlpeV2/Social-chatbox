@@ -3,23 +3,30 @@ package fr.univ_lyon1.info.m1.microblog.model.strategy.scoring;
 import fr.univ_lyon1.info.m1.microblog.model.Message;
 import fr.univ_lyon1.info.m1.microblog.model.MessageData;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 
+/**
+ * Represent the scoringWords strategy class.
+ */
 public class ScoringWords implements ScoringStrategy {
 
 
     /**
-     * Represent the list of the badwords
+     * Represent the list of the badwords.
      */
-    String[] badWords = {"buzz", "lol"};
+    private String[] badWords = {"buzz", "lol"};
 
     /**
-     * Verify if the string contains the badWords
+     * Verify if the string contains the badWords.
+     *
      * @param content the content we verify
      * @return a booleean
      */
-    public boolean badContent(String content) {
+    public boolean badContent(final String content) {
         for (String word : badWords) {
             if (content.toLowerCase().contains(word.toLowerCase())) {
                 return true;
@@ -29,8 +36,9 @@ public class ScoringWords implements ScoringStrategy {
     }
 
     /**
-     * Set the scoring message at -1 if the message contain the badWords
-     * @param messageDataList
+     * Set the scoring message at -1 if the message contain the badWords.
+     *
+     * @param messagesDataList
      * @param messages
      */
     public void computeScores(final List<MessageData> messagesDataList,
@@ -68,12 +76,17 @@ public class ScoringWords implements ScoringStrategy {
         }
     }
 
+    /**
+     * Set the score by the strategy words.
+     * @param messagesDataList
+     * @param messages
+     */
     public void editWithWords(final List<MessageData> messagesDataList,
-                             final List<Message> messages) {
+                              final List<Message> messages) {
         for (MessageData messageData : messagesDataList) {
             for (Message message : messages) {
-                if (message.getIdMessage()==messageData.getMessageId()) {
-                    if(badContent(message.getContent())){
+                if (message.getIdMessage() == messageData.getMessageId()) {
+                    if (badContent(message.getContent())) {
                         messageData.setScore(-1);
                     }
                     break;
@@ -82,6 +95,13 @@ public class ScoringWords implements ScoringStrategy {
         }
     }
 
-    public String toString() {return "Words Scoring";}
+    /**
+     * Convert to string.
+     *
+     * @return
+     */
+    public String toString() {
+        return "Words Scoring";
+    }
 
 }
