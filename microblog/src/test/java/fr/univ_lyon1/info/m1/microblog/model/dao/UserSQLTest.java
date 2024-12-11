@@ -9,6 +9,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 import org.junit.jupiter.api.BeforeEach;
 
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.times;
@@ -44,7 +45,6 @@ class UserSQLTest {
     @Test
     void getUserById() {
         String userTest = "userTest";
-        String passwordTest = "passwordTest";
 
         User userMock = new User(userTest);
         when(mockDaoTest.getUserById(userTest)).thenReturn(userMock);
@@ -71,9 +71,7 @@ class UserSQLTest {
     @Test
     void getAllUsers() {
         String userTest = "userTest";
-        String passwordTest = "passwordTest";
         String testUser2 = "userTest2";
-        String passwordTest2 = "passwordTest2";
 
         User userTest1 = new User(userTest);
         User userTest2 = new User(testUser2);
@@ -89,5 +87,14 @@ class UserSQLTest {
         assertThat(resultUsers.get(1), is(userTest2));
         verify(mockDaoTest, times(1)).getAllUsers();
 
+    }
+
+    @Test
+    void deleteUserById() {
+        String userTest = "userTest";
+        User userTest1 = new User(userTest);
+        doNothing().when(mockDaoTest).deleteUserById(userTest);
+        mockDaoTest.deleteUserById(userTest);
+        verify(mockDaoTest, times(1)).deleteUserById(userTest);
     }
 }

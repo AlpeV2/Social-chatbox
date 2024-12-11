@@ -133,4 +133,16 @@ class MessageSQLTest {
         verify(mockDaoTest).getMessageById(id2);
 
     }
+
+    @Test
+    void getIdMessageIdByUser() {
+        String userId = "user1";
+        int idMessage = 42;
+
+        when(mockDaoTest.getIdMessageIdByUser(userId)).thenReturn(idMessage);
+        int result = mockDaoTest.getIdMessageIdByUser(userId);
+        assertThat(result, is(idMessage));
+        verify(mockDaoTest, times(1)).getIdMessageIdByUser(userId);
+    }
+
 }

@@ -19,6 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
 
@@ -39,8 +40,8 @@ class MessageDataSQLTest {
         MessageData mockMessage = new MessageData(messageId, userTest, false);
 
         doNothing().when(mockDaoTest).createMessageData(messageId, userTest);
-        when(mockDaoTest.getOneMessageData(messageId, userTest)).
-                thenReturn(Optional.of(mockMessage));
+        when(mockDaoTest.getOneMessageData(messageId, userTest)).thenReturn(
+                Optional.of(mockMessage));
         mockDaoTest.createMessageData(messageId, userTest);
         Optional<MessageData> resultTest = mockDaoTest.getOneMessageData(messageId, userTest);
 
@@ -79,8 +80,8 @@ class MessageDataSQLTest {
     @Test
     void getMessageDataForUser() throws SQLException {
         String userId = "user1";
-        List<MessageData> mockMessages = List.of(new MessageData(1, userId, false),
-                new MessageData(2, userId, true));
+        List<MessageData> mockMessages =
+                List.of(new MessageData(1, userId, false), new MessageData(2, userId, true));
 
         when(mockDaoTest.getMessageDataForUser(userId)).thenReturn(mockMessages);
 
@@ -118,5 +119,22 @@ class MessageDataSQLTest {
         doNothing().when(mockDaoTest).setBookmarked(message, true);
         mockDaoTest.setBookmarked(message, true);
         verify(mockDaoTest).setBookmarked(message, true);
+    }
+
+    @Test
+    void deleteMessageDataForUser() {
+        String userId = "user1";
+        doNothing().when(mockDaoTest).deleteMessageDataUser(userId);
+        mockDaoTest.deleteMessageDataUser(userId);
+        verify(mockDaoTest, times(1)).deleteMessageDataUser(userId);
+    }
+
+    @Test
+    void deleteMessageDataUsers() {
+        String userId = "user1";
+        MessageData mockMessage = new MessageData(1, "user1", false);
+        doNothing().when(mockDaoTest).deleteMessageDataUsers(1);
+        mockDaoTest.deleteMessageDataUser(userId);
+        verify(mockDaoTest, times(1)).deleteMessageDataUser(userId);
     }
 }

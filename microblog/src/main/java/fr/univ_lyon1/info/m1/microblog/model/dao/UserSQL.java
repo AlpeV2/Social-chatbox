@@ -22,10 +22,8 @@ public class UserSQL {
      */
     public UserSQL() {
         try (Connection conn = this.connect(); Statement stmt = conn.createStatement()) {
-            String sql = "CREATE TABLE IF NOT EXISTS user ("
-                    + "idUser TEXT PRIMARY KEY,"
-                    + "password TEXT NOT NULL "
-                    + ");";
+            String sql = "CREATE TABLE IF NOT EXISTS user (" + "idUser TEXT PRIMARY KEY,"
+                    + "password TEXT NOT NULL " + ");";
             stmt.execute(sql);
         } catch (SQLException e) {
             System.out.println("Erreur lors de la création de la table : " + e.getMessage());
@@ -92,8 +90,8 @@ public class UserSQL {
                 return null;
             }
         } catch (SQLException e) {
-            System.out.println("Erreur lors de la récupération de l'utilisateur : "
-                    + e.getMessage());
+            System.out.println(
+                    "Erreur lors de la récupération de l'utilisateur : " + e.getMessage());
             return null;
         }
     }
@@ -117,8 +115,8 @@ public class UserSQL {
                 return null;
             }
         } catch (SQLException e) {
-            System.out.println("Erreur lors de la récupération de l'utilisateur : "
-                    + e.getMessage());
+            System.out.println(
+                    "Erreur lors de la récupération de l'utilisateur : " + e.getMessage());
             return null;
         }
     }
@@ -131,18 +129,32 @@ public class UserSQL {
     public ArrayList<User> getAllUsers() {
         ArrayList<User> users = new ArrayList<>();
         String sql = "SELECT idUser FROM user";
-        try (Connection conn = this.connect();
-             Statement stmt = conn.createStatement();
+        try (Connection conn = this.connect(); Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 users.add(new User(rs.getString("idUser")));
             }
         } catch (SQLException e) {
-            System.out.println("Erreur lors de la récupération des utilisateurs : "
-                    + e.getMessage());
+            System.out.println(
+                    "Erreur lors de la récupération des utilisateurs : " + e.getMessage());
         }
         return users;
     }
 
+    /**
+     * Delete the user of the database.
+     *
+     * @param id
+     */
+    public void deleteUserById(final String id) {
+        String sql = "DELETE FROM user WHERE idUser = ?";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, id);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
 
+    }
 }

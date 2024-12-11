@@ -191,4 +191,37 @@ public class MessageDataSQL {
             System.out.println(e.getMessage());
         }
     }
+
+    /**
+     * Delete the MessageData for the user.
+     * @param id
+     */
+    public void deleteMessageDataUser(final String id) {
+        String sql = "DELETE FROM messageData WHERE idUser = ?";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, id);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    /**
+     * Delete the MessageData for the users.
+     * @param id
+     */
+    public void deleteMessageDataUsers(final int id) {
+        String sql = "DELETE FROM messageData WHERE idMessage = ?";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+
+
 }

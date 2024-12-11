@@ -23,12 +23,10 @@ public class MessageSQL {
      */
     public MessageSQL() {
         try (Connection conn = this.connect(); Statement stmt = conn.createStatement()) {
-            String sql = "CREATE TABLE IF NOT EXISTS message ("
-                    + "idMessage INTEGER PRIMARY KEY, "
-                    + "content TEXT NOT NULL, "
-                    + "idUser TEXT NOT NULL, "
-                    + "date DATE NOT NULL"
-                    + ");";
+            String sql =
+                    "CREATE TABLE IF NOT EXISTS message (" + "idMessage INTEGER PRIMARY KEY, "
+                            + "content TEXT NOT NULL, " + "idUser TEXT NOT NULL, "
+                            + "date DATE NOT NULL" + ");";
             stmt.execute(sql);
         } catch (SQLException e) {
             System.out.println("Erreur lors de la création de la table : " + e.getMessage());
@@ -77,6 +75,7 @@ public class MessageSQL {
 
     /**
      * Delete the message on the database.
+     *
      * @param id
      */
     public void deleteMessage(final int id) {
@@ -90,6 +89,24 @@ public class MessageSQL {
         }
 
     }
+
+    /**
+     * Delete the message on the database.
+     *
+     * @param id
+     */
+    public void deleteMessageByIdUser(final String id) {
+        String sql = "DELETE FROM message WHERE idUser = ?";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, id);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+    }
+
 
     /**
      * Get the next id available in the database.
@@ -129,12 +146,9 @@ public class MessageSQL {
                 if (rs.getString("idUser") != null && rs.getInt("idMessage") != 0) {
                     java.sql.Date dateSQL = rs.getDate("date");
                     java.util.Date dateJava = new java.util.Date(dateSQL.getTime());
-                    messages.add(new Message(
-                            rs.getString("content"),
-                            rs.getString("idUser"),
-                            dateJava,
-                            rs.getInt("idMessage"))
-                    );
+                    messages.add(
+                            new Message(rs.getString("content"), rs.getString("idUser"), dateJava,
+                                    rs.getInt("idMessage")));
                 }
             }
         } catch (SQLException e) {
@@ -145,6 +159,7 @@ public class MessageSQL {
 
     /**
      * Get all message Id on the database.
+     *
      * @return the list of id
      */
     public ArrayList<Integer> getAllMessagesId() {
@@ -177,10 +192,7 @@ public class MessageSQL {
             if (rs.next()) {
                 java.sql.Date dateSQL = rs.getDate("date");
                 java.util.Date dateJava = new java.util.Date(dateSQL.getTime());
-                return new Message(
-                        rs.getString("content"),
-                        rs.getString("idUser"),
-                        dateJava,
+                return new Message(rs.getString("content"), rs.getString("idUser"), dateJava,
                         rs.getInt("idMessage"));
             }
             return null;
@@ -189,4 +201,49 @@ public class MessageSQL {
             return null;
         }
     }
+
+    /**
+     * Return the idMessage by the user only for the test.
+     *
+     * @param idUser
+     * @return
+     */
+    public int getIdMessageIdByUser(final String idUser) {
+        String sql = "SELECT idMessage FROM message WHERE idUser=?";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, idUser);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("idMessage");
+            }
+            return -1;
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return -1;
+        }
+    }
+
+
+    /**
+     * Get all message Id on the database for one id user only for the test.
+     *
+     * @return the list of id
+     */
+    public ArrayList<Integer> getAllMessagesIdByIdUser(final String idUser) {
+        ArrayList<Integer> messages = new ArrayList<>();
+        String sql = "SELECT idMessage FROM message WHERE idUser=?";
+        try (Connection conn = this.connect();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, idUser); // Passer le paramètre idUser dans la requête
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                messages.add(rs.getInt("idMessage"));
+            }
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+        return messages;
+    }
+
 }

@@ -87,8 +87,8 @@ public class DataManager {
      * @param user       the user that bookmark the message.
      */
     public void bookmark(final boolean bookmarked, final MessageData d, final User user) {
-        Optional<MessageData> mData = messageDataDao.getOneMessageData(d.getMessageId(),
-                user.getId());
+        Optional<MessageData> mData =
+                messageDataDao.getOneMessageData(d.getMessageId(), user.getId());
         if (mData.isPresent()) {
             mData.get().setBookmarked(bookmarked);
             messageDataDao.setBookmarked(mData.get(), bookmarked);
@@ -150,5 +150,30 @@ public class DataManager {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    /**
+     * Clean all the database for one User (only for tests and messages).
+     *
+     * @param u
+     */
+    public void cleanAllForUser(final User u) {
+        List<Integer> idMessageDelete = messagesDao.getAllMessagesIdByIdUser(u.getId());
+        for (Integer id : idMessageDelete) {
+            messageDataDao.deleteMessageDataUsers(id);
+        }
+        usersDao.deleteUserById(u.getId());
+        messageDataDao.deleteMessageDataUser(u.getId());
+        messagesDao.deleteMessageByIdUser(u.getId());
+    }
+
+    /**
+     * Get one id of the message by the user(only for tests and one message).
+     *
+     * @param u the user.
+     * @return the id of the message
+     */
+    public int getIdMessageByIdUser(final User u) {
+        return messagesDao.getIdMessageIdByUser(u.getId());
     }
 }
