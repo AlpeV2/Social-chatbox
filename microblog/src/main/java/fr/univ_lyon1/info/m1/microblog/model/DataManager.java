@@ -136,11 +136,11 @@ public class DataManager {
     }
 
     /**
-     * Computes the score for each messages.
+     * Computes the score for each message.
      *
      * @param u
      * @param strategy
-     * @return the score of each messages.
+     * @return the score of each message.
      */
     public List<MessageData> computeScore(final User u, final ScoringStrategy strategy) {
         try {

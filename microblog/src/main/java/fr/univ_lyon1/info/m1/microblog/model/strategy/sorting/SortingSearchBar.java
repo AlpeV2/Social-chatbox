@@ -62,4 +62,12 @@ public class SortingSearchBar implements SortingStrategy {
         return false;
     }
 
+    /**
+     *
+     * @return the list of research
+     */
+    public List<String> getResearch() {
+        return research;
+    }
+
 }
