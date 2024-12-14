@@ -1,7 +1,6 @@
 package fr.univ_lyon1.info.m1.microblog.view;
 
 import fr.univ_lyon1.info.m1.microblog.controller.AuthentificationController;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
