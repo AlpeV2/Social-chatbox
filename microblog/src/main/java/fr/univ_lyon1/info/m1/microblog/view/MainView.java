@@ -76,7 +76,7 @@ public final class MainView implements Observer {
         sortMessages();
         // Everything's ready: add it to the scene and display it
         final Scene scene = new Scene(root, width, height);
-        scene.getStylesheets().add("file:src/main/resources/style.css");
+        scene.getStylesheets().add("file:src/main/resources/main.css");
         stage.setScene(scene);
         stage.show();
     }

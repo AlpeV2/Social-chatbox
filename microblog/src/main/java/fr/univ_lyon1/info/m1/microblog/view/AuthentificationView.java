@@ -46,16 +46,19 @@ public class AuthentificationView {
         stage.setTitle("Authentification");
         controller = auth;
         root = new VBox(10);
+        root.getStyleClass().add("root");
 
         HBox split = new HBox();
+        split.getStyleClass().add("split-box");
         split.getChildren().add(createSignInInput());
         split.getChildren().add(createLogInInput());
-        split.setAlignment(Pos.CENTER);
+        //split.setAlignment(Pos.CENTER);
 
         root.getChildren().add(split);
 
         // Everything's ready: add it to the scene and display it
         final Scene scene = new Scene(root, width, height);
+        scene.getStylesheets().add("file:src/main/resources/authentification.css");
         stage.setScene(scene);
         stage.show();
     }
@@ -67,8 +70,10 @@ public class AuthentificationView {
      */
     public VBox createSignInInput() {
         VBox signInBox = new VBox();
+        signInBox.getStyleClass().add("signIn-box");
 
         Label signInLabel = new Label("Sign in:");
+        signInLabel.getStyleClass().add("split-label");
         signInBox.getChildren().add(signInLabel);
 
         HBox boxIdUser = new HBox();
@@ -114,8 +119,10 @@ public class AuthentificationView {
      */
     public VBox createLogInInput() {
         VBox logInBox = new VBox();
+        logInBox.getStyleClass().add("logIn-box");
 
         Label logInLabel = new Label("Log in:");
+        logInLabel.getStyleClass().add("split-label");
         logInBox.getChildren().add(logInLabel);
 
         HBox boxIdUser = new HBox();
