@@ -11,10 +11,17 @@ import java.util.List;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
 
+/**
+ * The class of tests for ScoringDate.
+ */
 class ScoringDateTest {
 
     private ScoringDate scoringDate = new ScoringDate();
 
+    /**
+     * compute the score of the message by the strategy of the scoring date.
+     * verify if is the good score.
+     */
     @Test
     void computeScores() {
         Date date1 = new Date(System.currentTimeMillis() - 1000 * 60 * 60);
@@ -49,6 +56,9 @@ class ScoringDateTest {
 
     }
 
+    /**
+     * return a string of the scoring.
+     */
     @Test
     void testToString() {
         assertThat(scoringDate.toString(), is("Date Scoring"));

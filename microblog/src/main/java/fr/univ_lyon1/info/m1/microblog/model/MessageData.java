@@ -98,30 +98,7 @@ public class MessageData {
         this.isBookmarked = bookmarked;
     }
 
-    /**
-     * Compare two Messages metadata. Suitable for sorting.
-     *
-     * @param rightData the message
-     * @return the result of compare
-     */
-    public int compare(final MessageData rightData) {
-        int scoreLeft = getScore();
-        int scoreRight = rightData.getScore();
-        if (this.isBookmarked() == rightData.isBookmarked()) {
-            if (scoreLeft < scoreRight) {
-                return -1;
-            } else if (scoreLeft == scoreRight) {
-                return 0;
-            } else if (scoreLeft > scoreRight) {
-                return 1;
-            }
-        } else if (this.isBookmarked() && !rightData.isBookmarked()) {
-            return 1;
-        } else {
-            return -1;
-        }
-        throw new AssertionError("Case not covered in comparision");
-    }
+
 
     public String getUserId() {
         return userId;

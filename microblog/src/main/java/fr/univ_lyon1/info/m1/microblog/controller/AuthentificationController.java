@@ -17,6 +17,7 @@ public class AuthentificationController {
 
     /**
      * The constructor of the class.
+     *
      * @param y the model
      */
     public AuthentificationController(final Y y) {
@@ -25,47 +26,49 @@ public class AuthentificationController {
 
     /**
      * Try login the user.
+     *
      * @param idUser
      * @param password
      * @param stage
-     * @param width
      * @param height
      */
-    public void tryLogIn(final String idUser, final String password,
-                         final Stage stage, final int width, final int height) {
+    public void tryLogIn(final String idUser, final String password, final Stage stage,
+                         final int height) {
         User u = interfaceDao.getUserByIdAndPassword(idUser, password);
         if (u != null) {
-            switchToMainView(u, stage, width, height);
+            switchToMainView(u, stage, height);
         }
     }
 
     /**
      * Try to sign in a new user.
+     * The id "test" is prohibited.
+     *
      * @param idUser
      * @param password
      * @param stage
-     * @param width
      * @param height
      */
-    public void trySignIn(final String idUser, final String password,
-                          final Stage stage, final int width, final int height) {
-        User u = interfaceDao.createNewUser(idUser, password);
-        if (u != null) {
-            switchToMainView(u, stage, width, height);
+    public void trySignIn(final String idUser, final String password, final Stage stage,
+                          final int height) {
+        if (!idUser.equals("userTest")) {
+            User u = interfaceDao.createNewUser(idUser, password);
+            if (u != null) {
+                switchToMainView(u, stage, height);
+            }
         }
     }
 
     /**
      * Switch to the main view after login.
+     *
      * @param u
      * @param stage
-     * @param width
      * @param height
      */
-    public void switchToMainView(final User u, final Stage stage,
-                                 final int width, final int height) {
+    public void switchToMainView(final User u, final Stage stage, final int height) {
         model.setSessionContext(new Context(u));
-        MainView v = new MainView(model, new MainController(model), stage, width, height);
-        //MainView v2 = new MainView(model, new MainController(model), new Stage(), width, height);
+        MainView v = new MainView(model, new MainController(model), stage, 400, height);
+        //MainView v2 = new MainView(model, new MainController(model), new Stage(), 400, height);
     }
 }

@@ -64,7 +64,7 @@ public class ScoringWords implements ScoringStrategy {
             });
 
             messagesDataList.forEach((MessageData d) -> {
-                int score = 0;
+                int score = 1;
                 for (String x : d.getWords()) {
                     if (bookmarkedWords.contains(x)) {
                         score++;

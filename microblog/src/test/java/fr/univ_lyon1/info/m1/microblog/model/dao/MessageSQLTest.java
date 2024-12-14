@@ -16,86 +16,103 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.doNothing;
 
-
 import java.util.ArrayList;
 
-
+/**
+ * The class of tests for MessageSQL.
+ */
 class MessageSQLTest {
 
     private MessageSQL mockDaoTest;
 
+    /**
+     * Set up the mockito for all tests.
+     */
     @BeforeEach
     void setUp() {
         mockDaoTest = mock(MessageSQL.class);
     }
 
+    /**
+     * create a message on database.
+     * verify if is correctly created.
+     */
     @Test
     void createMessage() {
-        String user = "userTest";
+        String userTest = "userTest";
         String contentTest = "contentTest";
-        int messageId = 1;
+        int messageIdTest = 1;
+        Message mockMessage = new Message(contentTest, userTest, messageIdTest);
 
-        Message mockMessage = new Message(contentTest, user, messageId);
+        when(mockDaoTest.createMessage(contentTest, userTest)).thenReturn(mockMessage);
 
-        when(mockDaoTest.createMessage(contentTest, user)).thenReturn(mockMessage);
-
-        Message resulTest = mockDaoTest.createMessage(contentTest, user);
+        Message resulTest = mockDaoTest.createMessage(contentTest, userTest);
 
         assertNotNull(resulTest);
         assertThat(resulTest.getContent(), is(contentTest));
-        assertThat(resulTest.getIdMessage(), is(messageId));
-        assertThat(resulTest.getIdUser(), is(user));
+        assertThat(resulTest.getIdMessage(), is(messageIdTest));
+        assertThat(resulTest.getIdUser(), is(userTest));
 
-        verify(mockDaoTest, times(1)).createMessage(contentTest, user);
-
+        verify(mockDaoTest, times(1)).createMessage(contentTest, userTest);
     }
 
+    /**
+     * delete the message on the database.
+     * verify if is correctly deleted.
+     */
     @Test
     void deleteMessage() {
-        int messageId = 1;
-        doNothing().when(mockDaoTest).deleteMessage(messageId);
-        mockDaoTest.deleteMessage(messageId);
+        int messageIdTest = 1;
+        doNothing().when(mockDaoTest).deleteMessage(messageIdTest);
+        mockDaoTest.deleteMessage(messageIdTest);
 
-        verify(mockDaoTest, times(1)).deleteMessage(messageId);
-
-
+        verify(mockDaoTest, times(1)).deleteMessage(messageIdTest);
     }
 
+    /**
+     * get the next id for the id message, verify if is the correct one.
+     */
     @Test
     void getNextId() {
-        int messageId = 1;
+        int messageIdTest = 1;
 
-        when(mockDaoTest.getNextId()).thenReturn(messageId);
+        when(mockDaoTest.getNextId()).thenReturn(messageIdTest);
         int nextId = mockDaoTest.getNextId();
 
-        assertThat(nextId, is(messageId));
+        assertThat(nextId, is(messageIdTest));
     }
 
+    /**
+     * get all the messages on the database, verify if they.
+     * are all present.
+     */
     @Test
     void getAllMessages() {
-        int id1 = 99;
-        int id2 = 100;
-        Message message1 = new Message("content1", "user1", id1);
-        Message message2 = new Message("content2", "user2", id2);
-        ArrayList<Message> messagesList = new ArrayList<>();
-        messagesList.add(message1);
-        messagesList.add(message2);
+        int idTest1 = 99;
+        int idTest2 = 100;
+        Message messageTest1 = new Message("content1", "user1", idTest1);
+        Message messageTest2 = new Message("content2", "user2", idTest2);
+        ArrayList<Message> messagesListTest = new ArrayList<>();
+        messagesListTest.add(messageTest1);
+        messagesListTest.add(messageTest2);
 
-        when(mockDaoTest.getAllMessages()).thenReturn(messagesList);
+        when(mockDaoTest.getAllMessages()).thenReturn(messagesListTest);
 
         ArrayList<Message> messagesResult = mockDaoTest.getAllMessages();
         assertThat(messagesResult.size(), is(2));
-        assertThat(messagesResult.get(0), is(message1));
-        assertThat(messagesResult.get(1), is(message2));
-
+        assertThat(messagesResult.get(0), is(messageTest1));
+        assertThat(messagesResult.get(1), is(messageTest2));
     }
 
+    /**
+     * get all id messages, verify if they are all present.
+     */
     @Test
     void getAllMessagesId() {
-        int id1 = 99;
-        int id2 = 100;
-        Message message1 = new Message("content1", "user1", id1);
-        Message message2 = new Message("content2", "user2", id2);
+        int idTest1 = 99;
+        int idTest2 = 100;
+        Message message1 = new Message("content1", "user1", idTest1);
+        Message message2 = new Message("content2", "user2", idTest2);
         ArrayList<Integer> messagesId = new ArrayList<>();
         messagesId.add(message1.getIdMessage());
         messagesId.add(message2.getIdMessage());
@@ -110,39 +127,44 @@ class MessageSQLTest {
 
     }
 
+    /**
+     * get the message by his id, verify if is the good one.
+     */
     @Test
     void getMessageById() {
-        int id1 = 99;
-        int id2 = 100;
-        Message message1 = new Message("content1", "user1", id1);
-        Message message2 = new Message("content2", "user2", id2);
+        int idTest1 = 99;
+        int idTest2 = 100;
+        Message message1 = new Message("content1", "user1", idTest1);
+        Message message2 = new Message("content2", "user2", idTest2);
 
-        when(mockDaoTest.getMessageById(id1)).thenReturn(message1);
-        when(mockDaoTest.getMessageById(id2)).thenReturn(message2);
+        when(mockDaoTest.getMessageById(idTest1)).thenReturn(message1);
+        when(mockDaoTest.getMessageById(idTest2)).thenReturn(message2);
 
-
-        Message result1 = mockDaoTest.getMessageById(id1);
-        Message result2 = mockDaoTest.getMessageById(id2);
+        Message result1 = mockDaoTest.getMessageById(idTest1);
+        Message result2 = mockDaoTest.getMessageById(idTest2);
 
         assertNotNull(result1);
         assertEquals("content1", result1.getContent());
         assertNotNull(result2);
         assertEquals("content2", result2.getContent());
 
-        verify(mockDaoTest).getMessageById(id1);
-        verify(mockDaoTest).getMessageById(id2);
-
+        verify(mockDaoTest).getMessageById(idTest1);
+        verify(mockDaoTest).getMessageById(idTest2);
     }
 
+    /**
+     * get the id message by the id of the user.
+     * verify if is the good one.
+     * only for tests.
+     */
     @Test
     void getIdMessageIdByUser() {
-        String userId = "user1";
-        int idMessage = 42;
+        String userTest = "userTest";
+        int idMessageTest = 42;
 
-        when(mockDaoTest.getIdMessageIdByUser(userId)).thenReturn(idMessage);
-        int result = mockDaoTest.getIdMessageIdByUser(userId);
-        assertThat(result, is(idMessage));
-        verify(mockDaoTest, times(1)).getIdMessageIdByUser(userId);
+        when(mockDaoTest.getIdMessageIdByUser(userTest)).thenReturn(idMessageTest);
+        int result = mockDaoTest.getIdMessageIdByUser(userTest);
+        assertThat(result, is(idMessageTest));
+        verify(mockDaoTest, times(1)).getIdMessageIdByUser(userTest);
     }
-
 }

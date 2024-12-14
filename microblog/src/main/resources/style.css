@@ -1,0 +1,108 @@
+.root {
+    -fx-background-color: #f9f9f9;
+    -fx-padding: 10px;
+    -fx-spacing: 10px;
+}
+
+.vbox {
+    -fx-spacing: 10px;
+    -fx-alignment: center;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-alignment: center;
+    -fx-border-color: #ccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0078d7;
+}
+
+.text-area {
+    -fx-font-size: 14px;
+    -fx-padding: 5px;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-background-color: #fff;
+}
+
+.button {
+    -fx-font-size: 14px;
+    -fx-padding: 5 10;
+    -fx-background-color: #0078d7;
+    -fx-text-fill: #fff;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.button:hover {
+    -fx-background-color: #005a9e;
+}
+
+.button:focused {
+    -fx-background-color: #005a9e;
+}
+
+.button.bookmark {
+    -fx-background-color: #ffdd57;
+    -fx-text-fill: #000;
+}
+
+.button.delete {
+    -fx-background-color: transparent;
+    -fx-text-fill: red;
+    -fx-font-weight: bold;
+}
+
+.message-box {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px;
+    -fx-spacing: 5px;
+    -fx-margin: 5px;
+}
+
+.label.author {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.label.date, .label.score {
+    -fx-font-size: 12px;
+    -fx-text-fill: lightgray;
+}
+
+.label.content {
+    -fx-font-weight: normal;
+    -fx-font-size: 14px;
+    -fx-text-fill: black;
+}
+
+.input-widget {
+    -fx-spacing: 10px;
+    -fx-alignment: center;
+}
+
+.input-widget .text-area {
+    -fx-border-color: #ccc;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.combo-box {
+    -fx-font-size: 14px;
+    -fx-padding: 5px;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}

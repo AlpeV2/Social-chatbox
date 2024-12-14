@@ -17,21 +17,28 @@ import static org.mockito.Mockito.verify;
 
 import java.util.ArrayList;
 
+/**
+ * The class of tests for UserSQL.
+ */
 class UserSQLTest {
 
     private UserSQL mockDaoTest;
+    private String userTest = "userTest";
+    private String passwordTest = "passwordTest";
 
+    /**
+     * Set up the mockito for all tests.
+     */
     @BeforeEach
     void setUp() {
         mockDaoTest = mock(UserSQL.class);
     }
 
-
+    /**
+     * create one user on the database, verify if is created correctly.
+     */
     @Test
     void createUser() {
-        String userTest = "userTest";
-        String passwordTest = "passwordTest";
-
         User userMock = new User(userTest);
 
         when(mockDaoTest.createUser(userTest, passwordTest)).thenReturn(userMock);
@@ -39,13 +46,14 @@ class UserSQLTest {
         User resultUser = mockDaoTest.createUser(userTest, passwordTest);
         assertThat(resultUser, is(userMock));
         verify(mockDaoTest, times(1)).createUser(userTest, passwordTest);
-
     }
 
+    /**
+     * get the user by his id on the database.
+     * verify if is the good one.
+     */
     @Test
     void getUserById() {
-        String userTest = "userTest";
-
         User userMock = new User(userTest);
         when(mockDaoTest.getUserById(userTest)).thenReturn(userMock);
         User resultUser = mockDaoTest.getUserById(userTest);
@@ -53,21 +61,24 @@ class UserSQLTest {
         verify(mockDaoTest, times(1)).getUserById(userTest);
     }
 
+    /**
+     * get the user by his id and his password on the database.
+     * verify if is the good one.
+     */
     @Test
     void getUserByIdAndPassword() {
-        String userTest = "userTest";
-        String passwordTest = "passwordTest";
-
         User userMock = new User(userTest);
         when(mockDaoTest.getUserByIdAndPassword(userTest, passwordTest)).thenReturn(userMock);
 
         User resultUser = mockDaoTest.getUserByIdAndPassword(userTest, passwordTest);
         assertThat(resultUser, is(userMock));
         verify(mockDaoTest, times(1)).getUserByIdAndPassword(userTest, passwordTest);
-
-
     }
 
+    /**
+     * get all the users on the database.
+     * verify if all the users are on the list.
+     */
     @Test
     void getAllUsers() {
         String userTest = "userTest";
@@ -75,11 +86,11 @@ class UserSQLTest {
 
         User userTest1 = new User(userTest);
         User userTest2 = new User(testUser2);
-        ArrayList<User> userList = new ArrayList<>();
-        userList.add(userTest1);
-        userList.add(userTest2);
+        ArrayList<User> userListTest = new ArrayList<>();
+        userListTest.add(userTest1);
+        userListTest.add(userTest2);
 
-        when(mockDaoTest.getAllUsers()).thenReturn(userList);
+        when(mockDaoTest.getAllUsers()).thenReturn(userListTest);
         ArrayList<User> resultUsers = mockDaoTest.getAllUsers();
 
         assertThat(resultUsers.size(), is(2));
@@ -89,6 +100,10 @@ class UserSQLTest {
 
     }
 
+    /**
+     * delete the user by id on the database.
+     * verify if the user is deleted correctly.
+     */
     @Test
     void deleteUserById() {
         String userTest = "userTest";

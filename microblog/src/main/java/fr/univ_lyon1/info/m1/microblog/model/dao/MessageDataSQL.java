@@ -115,7 +115,7 @@ public class MessageDataSQL {
      * @param id the id of the User
      * @return all the MessageData for the User id
      */
-    public List<MessageData> getMessageDataForUser(final String id) throws SQLException {
+    public List<MessageData> getMessageDataForUser(final String id) {
         List<MessageData> userMessages = new ArrayList<>();
         String sql = "SELECT idUser, idMessage, isBookmarked FROM "
                 + "messageData WHERE idUser = ?";

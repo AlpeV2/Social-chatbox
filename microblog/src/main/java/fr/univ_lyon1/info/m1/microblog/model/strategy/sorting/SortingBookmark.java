@@ -20,8 +20,9 @@ public class SortingBookmark implements SortingStrategy {
      */
     public List<MessageData> sortMessages(final List<MessageData> messageDataList,
                                           final List<Message> messageList) {
-        return messageDataList.stream().sorted(MessageData::compare).collect(Collectors.toList())
-                .reversed();
+        return messageDataList.stream()
+                .sorted((m1, m2) -> Boolean.compare(m2.isBookmarked(), m1.isBookmarked()))
+                .collect(Collectors.toList());
     }
 
     /**

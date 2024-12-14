@@ -6,8 +6,6 @@ import fr.univ_lyon1.info.m1.microblog.model.dao.UserSQL;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
 import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
 
-
-import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
@@ -143,13 +141,9 @@ public class DataManager {
      * @return the score of each message.
      */
     public List<MessageData> computeScore(final User u, final ScoringStrategy strategy) {
-        try {
             List<MessageData> md = messageDataDao.getMessageDataForUser(u.getId());
             strategy.computeScores(md, messagesDao.getAllMessages());
             return md;
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     /**

@@ -174,4 +174,22 @@ public class MainController {
     public List<MessageData> computeScore(final User u, final ScoringStrategy strategy) {
         return interfaceDao.computeScore(u, strategy);
     }
+
+    /**
+     * CLean all the database for user (Only for the tests).
+     *
+     * @param u
+     */
+    public void cleanAllForUser(final User u) {
+        interfaceDao.cleanAllForUser(u);
+    }
+
+    /**
+     * Get the datamanager (only for the tests).
+     *
+     * @return
+     */
+    public DataManager getInterfaceDao() {
+        return interfaceDao;
+    }
 }

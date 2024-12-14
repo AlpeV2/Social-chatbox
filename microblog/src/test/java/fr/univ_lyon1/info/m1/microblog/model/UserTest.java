@@ -7,21 +7,29 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+/**
+ * The class of test for User.
+ */
 class UserTest {
 
-    private User userTest = new User("test");
+    private User userTest = new User("userTest");
 
+    /**
+     * test if the hashcode return the right code.
+     */
     @Test
     void testHashCode() {
-        assertEquals(userTest.hashCode(), "test".hashCode());
+        assertEquals(userTest.hashCode(), "userTest".hashCode());
         assertNotEquals(3606498, userTest.hashCode());
     }
 
+    /**
+     * set multiples users, and verify if they are equals.
+     */
     @Test
     void testEquals() {
-
-        User userTest2 = new User("test");
-        User userTest3 = new User("test2");
+        User userTest2 = new User("userTest");
+        User userTest3 = new User("userTest2");
         User userTest4 = new User(null);
         User userTest5 = new User(null);
         String testString = "test";
@@ -35,9 +43,12 @@ class UserTest {
         assertFalse(userTest4.equals(userTest));
     }
 
+    /**
+     * get the id of the user, and verify if is the right id.
+     */
     @Test
     void getId() {
-        assertEquals("test", userTest.getId());
+        assertEquals("userTest", userTest.getId());
         assertNotEquals("pas", userTest.getId());
     }
 
@@ -45,9 +56,12 @@ class UserTest {
     void sortMessages() {
     }
 
+    /**
+     * set the id of the user and verify if is right id.
+     */
     @Test
     void setId() {
-        userTest.setId("test2");
-        assertEquals("test2", userTest.getId());
+        userTest.setId("userTest2");
+        assertEquals("userTest2", userTest.getId());
     }
 }

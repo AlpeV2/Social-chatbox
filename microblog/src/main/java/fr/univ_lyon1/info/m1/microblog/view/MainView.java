@@ -20,7 +20,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.scene.control.ScrollPane;
 
@@ -42,11 +41,6 @@ public final class MainView implements Observer {
     private MainController controller;
 
     private VBox root;
-
-    /**
-     * Represents the message numbers of the message.
-     */
-    private final int box = 10;
 
     /**
      * Set the min for the width.
@@ -71,16 +65,18 @@ public final class MainView implements Observer {
      * @param width  set the widht
      * @param height set the height
      */
-    public MainView(final Y y, final MainController c, final Stage stage,
-                    final int width, final int height) {
+    public MainView(final Y y, final MainController c, final Stage stage, final int width,
+                    final int height) {
         stage.setTitle("Y Microblogging");
         this.controller = c;
         root = new VBox(10);
+        root.getStyleClass().add("root");
         createUsersPanes();
         y.addObserver(this);
         sortMessages();
         // Everything's ready: add it to the scene and display it
         final Scene scene = new Scene(root, width, height);
+        scene.getStylesheets().add("file:src/main/resources/style.css");
         stage.setScene(scene);
         stage.show();
     }
@@ -92,7 +88,9 @@ public final class MainView implements Observer {
         root.getChildren().clear();
         User u = controller.getUserFromSession();
         ScrollPane p = new ScrollPane();
+        p.getStyleClass().add("scrollpane");
         VBox userBox = new VBox();
+        userBox.getStyleClass().add("vbox");
         p.setMinWidth(minwidth);
         p.setContent(userBox);
         root.getChildren().add(p);
@@ -101,7 +99,9 @@ public final class MainView implements Observer {
         final Pane searchBox = createSearchBar(strategies);
 
         VBox userMsgBox = new VBox();
+        userMsgBox.getStyleClass().add("vbox");
         Label userID = new Label(u.getId());
+        userID.getStyleClass().add("label");
 
         Pane textBox = createInputWidget(u);
 
@@ -116,13 +116,16 @@ public final class MainView implements Observer {
      */
     public Pane createSearchBar(final HBox strategies) {
         Pane searchBox = new HBox();
+        searchBox.getStyleClass().add("input-widget");
         TextArea searchBar = new TextArea();
+        searchBar.getStyleClass().add("text-area");
         searchBar.setMaxSize(245, 5);
         searchBar.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER && e.isControlDown()) {
                 if (searchBar.getText().length() == 0) {
-                    controller.setSortingStrategy(((ComboBox<SortingStrategy>)
-                            strategies.getChildren().get(0)).getValue());
+                    controller.setSortingStrategy(
+                            ((ComboBox<SortingStrategy>) strategies.getChildren()
+                                    .get(0)).getValue());
                     sortMessages();
                 } else {
                     controller.setSortingStrategy(searchBar.getText());
@@ -133,8 +136,8 @@ public final class MainView implements Observer {
         Button s = new Button("Search");
         s.setOnAction(e -> {
             if (searchBar.getText().length() == 0) {
-                controller.setSortingStrategy(((ComboBox<SortingStrategy>)
-                        strategies.getChildren().get(0)).getValue());
+                controller.setSortingStrategy(
+                        ((ComboBox<SortingStrategy>) strategies.getChildren().get(0)).getValue());
                 sortMessages();
             } else {
                 controller.setSortingStrategy(searchBar.getText());
@@ -147,15 +150,15 @@ public final class MainView implements Observer {
 
     /**
      * Create the strategy selector.
+     *
      * @return
      */
     public HBox createStrategySelector() {
         HBox strategies = new HBox();
 
         ComboBox<SortingStrategy> sortingStrategies = new ComboBox<>();
-        sortingStrategies.getItems().addAll(
-                controller.getAllSortingStrategy()
-        );
+        sortingStrategies.getStyleClass().add("combo-box");
+        sortingStrategies.getItems().addAll(controller.getAllSortingStrategy());
         sortingStrategies.getSelectionModel().selectFirst();
         sortingStrategies.setOnAction(event -> {
             SortingStrategy selected = sortingStrategies.getValue();
@@ -166,9 +169,8 @@ public final class MainView implements Observer {
         });
 
         ComboBox<ScoringStrategy> scoringStrategies = new ComboBox<>();
-        scoringStrategies.getItems().addAll(
-                controller.getAllScoringStrategy()
-        );
+        scoringStrategies.getStyleClass().add("combo-box");
+        scoringStrategies.getItems().addAll(controller.getAllScoringStrategy());
         scoringStrategies.getSelectionModel().selectFirst();
         scoringStrategies.setOnAction(event -> {
             ScoringStrategy selected = scoringStrategies.getValue();
@@ -182,32 +184,20 @@ public final class MainView implements Observer {
         return strategies;
     }
 
-    void setMessageList(final List<MessageData> messagesData,
-                        final User user) {
-        if (!messagesData.isEmpty()) {
-            Node u = root.getChildren().get(0);
-            ScrollPane scroll = (ScrollPane) u;
-            VBox userBox = (VBox) scroll.getContent();
-            Label userID = (Label) userBox.getChildren().get(0);
-            if (userID.getText().equals(user.getId())) {
-                VBox userMsg = (VBox) userBox.getChildren().get(3);
-                userMsg.getChildren().clear();
-                for (MessageData m : messagesData) {
-                    Message mess = controller.getMessageById(m.getMessageId());
-                    userMsg.getChildren().add(createMessageWidget(mess, m, user));
-                }
+    void setMessageList(final List<MessageData> messagesData, final User user) {
+        Node u = root.getChildren().get(0);
+        ScrollPane scroll = (ScrollPane) u;
+        VBox userBox = (VBox) scroll.getContent();
+        Label userID = (Label) userBox.getChildren().get(0);
+        if (userID.getText().equals(user.getId())) {
+            VBox userMsg = (VBox) userBox.getChildren().get(3);
+            userMsg.getChildren().clear();
+            for (MessageData m : messagesData) {
+                Message mess = controller.getMessageById(m.getMessageId());
+                userMsg.getChildren().add(createMessageWidget(mess, m, user));
             }
         }
     }
-
-    /**
-     * Define the message style.
-     */
-    static final String MSG_STYLE = "-fx-background-color: white; "
-            + "-fx-border-color: black; -fx-border-width: 1;"
-            + "-fx-border-radius: 10px;" + "-fx-background-radius: 10px;"
-            + "-fx-padding: 8px; " + "-fx-margin: 5px; ";
-
 
     private VBox createMessageWidget(final Message m, final MessageData d, final User user) {
         VBox msgBox = new VBox();
@@ -217,7 +207,7 @@ public final class MainView implements Observer {
         HBox buttonBox = new HBox();
 
         final Label labelAuthor = new Label("@" + m.getIdUser());
-        labelAuthor.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
+        labelAuthor.getStyleClass().add("author");
         authorBox.getChildren().add(labelAuthor);
 
         String bookmarkText;
@@ -228,22 +218,21 @@ public final class MainView implements Observer {
             bookmarkText = "Bookmark";
         }
         Button bookButton = new Button(bookmarkText);
+        bookButton.getStyleClass().add("bookmark");
         bookButton.setOnAction(e -> {
             if (bookButton.getText().equals("Bookmark")) {
                 controller.bookmark(true, d, user);
                 bookButton.setText("⭐");
-                //bookButton.setStyle("-fx-text-fill: yellow;");
             } else {
                 controller.bookmark(false, d, user);
                 bookButton.setText("Bookmark");
-                //bookButton.setStyle("-fx-text-fill: black;");
             }
         });
         buttonBox.getChildren().add(bookButton);
 
         if (m.getIdUser().equals(user.getId())) {
             Button deleteButton = new Button("x");
-            deleteButton.setStyle("-fx-text-fill: red;");
+            deleteButton.getStyleClass().add("delete");
             deleteButton.setOnAction(e -> {
                 controller.deleteMessage(d.getMessageId());
             });
@@ -259,6 +248,7 @@ public final class MainView implements Observer {
         msgBox.getChildren().add(authorButtonBox);
 
         final Label label = new Label(m.getContent());
+        label.getStyleClass().add("content");
         msgBox.getChildren().add(label);
 
 
@@ -267,20 +257,22 @@ public final class MainView implements Observer {
         String dateformat = format.format(da);
 
         final Label date = new Label(dateformat);
-        date.setTextFill(Color.LIGHTGRAY);
+        date.getStyleClass().add("date");
         msgBox.getChildren().add(date);
 
         final Label score = new Label("Score : " + d.getScore());
-        score.setTextFill(Color.LIGHTGRAY);
+        score.getStyleClass().add("score");
         msgBox.getChildren().add(score);
 
-        msgBox.setStyle(MSG_STYLE);
+        msgBox.getStyleClass().add("message-box");
         return msgBox;
     }
 
     private Pane createInputWidget(final User u) {
         final Pane input = new HBox();
+        input.getStyleClass().add("input-widget");
         TextArea t = new TextArea();
+        t.getStyleClass().add("text-area");
         t.setMaxSize(lenghtwrite, widthwrite);
         t.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER && e.isControlDown()) {
@@ -289,6 +281,7 @@ public final class MainView implements Observer {
             }
         });
         Button s = new Button("Publish");
+        s.getStyleClass().add("button");
         s.setOnAction(e -> {
             controller.publish(t.getText(), u);
             t.clear();

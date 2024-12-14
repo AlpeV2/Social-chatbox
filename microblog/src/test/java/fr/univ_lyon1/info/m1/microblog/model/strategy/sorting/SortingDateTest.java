@@ -12,44 +12,54 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-
+/**
+ * The class of tests for SortingDate.
+ */
 class SortingDateTest {
 
-    private SortingDate sortingDate = new SortingDate();
+    private SortingDate sortingDateTest = new SortingDate();
 
+    /**
+     * sort the message by the strategy of sorting date.
+     * verify if the strategy is correctly applicated.
+     */
     @Test
     void sortMessages() {
-        Date date1 = new Date(System.currentTimeMillis() - 1000 * 60 * 60);
-        Date date2 = new Date(System.currentTimeMillis() - 1000 * 60 * 60 * 24 * 3);
-        Message message1 = new Message("content1", "userTest", date1, 99);
-        Message message2 = new Message("content2", "userTest", date1, 100);
-        Message message3 = new Message("content3", "userTest", date2, 101);
+        Date dateTest1 = new Date(System.currentTimeMillis() - 1000 * 60 * 60);
+        Date dateTest2 = new Date(System.currentTimeMillis() - 1000 * 60 * 60 * 24 * 3);
+        Message messageTest1 = new Message("content1", "userTest", dateTest1, 99);
+        Message messageTest2 = new Message("content2", "userTest", dateTest1, 100);
+        Message messageTest3 = new Message("content3", "userTest", dateTest2, 101);
 
-        List<Message> messageList = new ArrayList<>();
-        messageList.add(message1);
-        messageList.add(message2);
-        messageList.add(message3);
+        List<Message> messageListTest = new ArrayList<>();
+        messageListTest.add(messageTest1);
+        messageListTest.add(messageTest2);
+        messageListTest.add(messageTest3);
 
-        MessageData messageData1 = new MessageData(99, "userTest");
-        MessageData messageData2 = new MessageData(100, "userTest");
-        MessageData messageData3 = new MessageData(101, "userTest");
+        MessageData messageDataTest1 = new MessageData(99, "userTest");
+        MessageData messageDataTest2 = new MessageData(100, "userTest");
+        MessageData messageDataTest3 = new MessageData(101, "userTest");
 
-        List<MessageData> messageDataList1 = new ArrayList<MessageData>();
-        messageDataList1.add(messageData1);
-        messageDataList1.add(messageData2);
-        messageDataList1.add(messageData3);
+        List<MessageData> messageDataListTest = new ArrayList<MessageData>();
+        messageDataListTest.add(messageDataTest1);
+        messageDataListTest.add(messageDataTest2);
+        messageDataListTest.add(messageDataTest3);
 
-        List<MessageData> resultList = sortingDate.sortMessages(messageDataList1, messageList);
+        List<MessageData> resultList =
+                sortingDateTest.sortMessages(messageDataListTest, messageListTest);
 
         assertThat(resultList.size(), is(3));
-        assertThat(resultList.get(0), is(messageData1));
-        assertThat(resultList.get(1), is(messageData2));
-        assertThat(resultList.get(2), is(messageData3));
+        assertThat(resultList.get(0), is(messageDataTest1));
+        assertThat(resultList.get(1), is(messageDataTest2));
+        assertThat(resultList.get(2), is(messageDataTest3));
 
     }
 
+    /**
+     * return a string of the strategy.
+     */
     @Test
     void testToString() {
-        assertThat(sortingDate.toString(), is("Date sorting"));
+        assertThat(sortingDateTest.toString(), is("Date sorting"));
     }
 }

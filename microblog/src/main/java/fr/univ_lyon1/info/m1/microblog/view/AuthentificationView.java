@@ -100,8 +100,8 @@ public class AuthentificationView {
         signInBox.getChildren().addAll(boxIdUser, boxPassword);
 
         Button buttonConnect = new Button("Sign in");
-        buttonConnect.setOnAction(e -> trySignIn(textSignInIdUser.getText(),
-                textSignInPassword.getText()));
+        buttonConnect.setOnAction(
+                e -> trySignIn(textSignInIdUser.getText(), textSignInPassword.getText()));
         signInBox.getChildren().add(buttonConnect);
 
         return signInBox;
@@ -109,6 +109,7 @@ public class AuthentificationView {
 
     /**
      * Create input for the login.
+     *
      * @return VBox
      */
     public VBox createLogInInput() {
@@ -148,8 +149,8 @@ public class AuthentificationView {
         logInBox.getChildren().addAll(boxIdUser, boxPassword);
 
         Button buttonConnect = new Button("Log in");
-        buttonConnect.setOnAction(e -> tryLogIn(textLogInIdUser.getText(),
-                textLogInPassword.getText()));
+        buttonConnect.setOnAction(
+                e -> tryLogIn(textLogInIdUser.getText(), textLogInPassword.getText()));
         logInBox.getChildren().add(buttonConnect);
 
         return logInBox;
@@ -157,19 +158,21 @@ public class AuthentificationView {
 
     /**
      * Try login the user.
+     *
      * @param idUser
      * @param password
      */
     public void tryLogIn(final String idUser, final String password) {
-        controller.tryLogIn(idUser, password, stage, width, height);
+        controller.tryLogIn(idUser, password, stage, height);
     }
 
     /**
      * Try to sign in the user.
+     *
      * @param idUser
      * @param password
      */
     public void trySignIn(final String idUser, final String password) {
-        controller.trySignIn(idUser, password, stage, width, height);
+        controller.trySignIn(idUser, password, stage, height);
     }
 }

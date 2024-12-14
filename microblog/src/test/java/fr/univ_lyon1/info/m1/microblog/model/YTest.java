@@ -13,16 +13,23 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.util.List;
 
+/**
+ * The class of tests for Y.
+ */
 class YTest {
 
-    private User userTest = new User("test");
+
+    private User userTest = new User("userTest");
     private Y yTest = new Y();
     private Context contextTest = new Context(userTest);
     private SortingSearchBar sortingSearchBarTest = new SortingSearchBar();
-    private SortingStrategy sortingStrategy;
-    private ScoringStrategy scoringStrategy;
+    private SortingStrategy sortingStrategyTest;
+    private ScoringStrategy scoringStrategyTest;
 
 
+    /**
+     * return all sorting strategy in the model, normally isn't to be empty.
+     */
     @Test
     void getAllSortingStartegy() {
         List<SortingStrategy> resultStrategy = yTest.getAllSortingStartegy();
@@ -30,6 +37,9 @@ class YTest {
         assert (!resultStrategy.isEmpty());
     }
 
+    /**
+     * return all scoring strategy in the model, normally isn't to be empty.
+     */
     @Test
     void getAllScoringStrategy() {
         List<ScoringStrategy> resultStrategy = yTest.getAllScoringStrategy();
@@ -37,15 +47,23 @@ class YTest {
         assert (!resultStrategy.isEmpty());
     }
 
+    /**
+     * set the session context, by setting the scoring and the sorting strategy.
+     * verify if they are setting right.
+     */
     @Test
     void setSessionContext() {
-        contextTest.setScoringStrategy(scoringStrategy);
-        contextTest.setSortingStrategy(sortingStrategy);
+        contextTest.setScoringStrategy(scoringStrategyTest);
+        contextTest.setSortingStrategy(sortingStrategyTest);
         yTest.setSessionContext(contextTest);
-        assertThat(yTest.getScoringStrategy(), is(scoringStrategy));
-        assertThat(yTest.getSortingStrategy(), is(sortingStrategy));
+        assertThat(yTest.getScoringStrategy(), is(scoringStrategyTest));
+        assertThat(yTest.getSortingStrategy(), is(sortingStrategyTest));
     }
 
+
+    /**
+     * get the user from the context, verify if is the right user.
+     */
     @Test
     void getUser() {
         contextTest.setUser(userTest);
@@ -55,40 +73,58 @@ class YTest {
 
     @Test
     void update() {
-
     }
 
+    /**
+     * set the sorting strategy for the context of the model.
+     * verify if is the right strategy.
+     */
     @Test
     void setSortingStrategy() {
         yTest.setSessionContext(contextTest);
-        yTest.setSortingStrategy(sortingStrategy);
-        assertThat(yTest.getSortingStrategy(), is(sortingStrategy));
+        yTest.setSortingStrategy(sortingStrategyTest);
+        assertThat(yTest.getSortingStrategy(), is(sortingStrategyTest));
     }
 
+    /**
+     * get the sorting strategy for the context of the model.
+     * verify if is the right strategy.
+     */
     @Test
     void getSortingStrategy() {
         yTest.setSessionContext(contextTest);
-        yTest.setSortingStrategy(sortingStrategy);
-        assertThat(yTest.getSortingStrategy(), is(sortingStrategy));
+        yTest.setSortingStrategy(sortingStrategyTest);
+        assertThat(yTest.getSortingStrategy(), is(sortingStrategyTest));
     }
 
+    /**
+     * set the scoring strategy for the context of the model.
+     * verify if is the right strategy.
+     */
     @Test
     void setScoringStrategy() {
         yTest.setSessionContext(contextTest);
-        yTest.setScoringStrategy(scoringStrategy);
-        assertThat(yTest.getScoringStrategy(), is(scoringStrategy));
+        yTest.setScoringStrategy(scoringStrategyTest);
+        assertThat(yTest.getScoringStrategy(), is(scoringStrategyTest));
     }
 
+    /**
+     * set the scoring strategy for the context of the model.
+     * verify if is the right strategy.
+     */
     @Test
     void getScoringStrategy() {
         yTest.setSessionContext(contextTest);
-        yTest.setScoringStrategy(scoringStrategy);
-        assertThat(yTest.getScoringStrategy(), is(scoringStrategy));
+        yTest.setScoringStrategy(scoringStrategyTest);
+        assertThat(yTest.getScoringStrategy(), is(scoringStrategyTest));
     }
 
-
+    /**
+     * set the scoring strategy for the context (searching bar).
+     * verify if is the right strategy.
+     */
     @Test
-    void testSetSortingStrategy1() {
+    void setSortingStrategy1() {
         String testWord = "test";
         yTest.setSessionContext(contextTest);
         yTest.setSortingStrategy(testWord);
