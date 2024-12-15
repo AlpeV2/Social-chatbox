@@ -1,5 +1,9 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
+
+import java.util.List;
+
 /**
  * User of the application.
  */
@@ -52,6 +56,16 @@ public class User {
      */
     public String getId() {
         return id;
+    }
+
+
+    /**
+     * Sort the list of messages for the user.
+     */
+    public List<MessageData> sortMessages(final List<MessageData> messageDataList,
+                                          final List<Message> messageList,
+                                          final SortingStrategy sortingStrategy) {
+        return sortingStrategy.sortMessages(messageDataList, messageList);
     }
 
     /**

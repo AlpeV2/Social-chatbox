@@ -1,79 +1,81 @@
 package fr.univ_lyon1.info.m1.microblog.model;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import fr.univ_lyon1.info.m1.microblog.model.session.Context;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringWords;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringDate;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.scoring.ScoringStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingBookmark;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingScore;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingSearchBar;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingStrategy;
+import fr.univ_lyon1.info.m1.microblog.model.strategy.sorting.SortingDate;
 
-import fr.univ_lyon1.info.m1.microblog.view.JfxView;
+import java.util.List;
+import java.util.Observable;
 
 /**
  * Toplevel class for the Y microbloging application's model.
  */
-public class Y {
-    /**
-     * The list of users.
-     *
-     */
-    private List<User> users = new ArrayList<>();
+public class Y extends Observable {
 
-    /**
-     *  Represents the view.
-     *
-     */
-    private JfxView view;
+    private Context sessionContext;
 
-    /**
-     *
-     * Set the view.
-     * @param viewe the view
-     */
-    public void setView(final JfxView viewe) {
-        this.view = viewe;
+    private SortingSearchBar sortingSearchBar = new SortingSearchBar();
+
+    public List<SortingStrategy> getAllSortingStartegy() {
+        return List.of(new SortingScore(), new SortingBookmark(), new SortingDate());
     }
 
-    /** Create a user and add it to the user's registry.
-     * @param id the user id
-     *
-     * @return u the new User
-     * */
-    public User createUser(final String id) {
-        User u = new User(id);
-        users.add(u);
-        return u;
+    public List<ScoringStrategy> getAllScoringStrategy() {
+        return List.of(new ScoringWords(), new ScoringDate());
+    }
+
+    public void setSessionContext(final Context sessionContext) {
+        this.sessionContext = sessionContext;
+    }
+
+    public User getUser() {
+        return sessionContext.getUser();
     }
 
     /**
-     * Create an example set of users and messages, for testing.
-     * @param v the view
+     * Update the view.
      */
-    public void createExampleMessages(final JfxView v) {
-        User foo = createUser("foo");
-        User bar = createUser("bar");
-        setView(v);
-        view.createUsersPanes();
-        Message m1 = new Message("Hello, world!");
-        add(m1);
-        Message m2 = new Message("What is this message?");
-        add(m2);
-        add(new Message("Good bye, world!"));
-        add(new Message("Hello, you!"));
-        add(new Message("Hello hello, world world world."));
+    public void update() {
+        setChanged();
+        notifyObservers();
     }
 
-    /** Get the users in the registry.
-     *
-     *
-     * @return the users
-     * */
-    public Collection<User> getUsers() {
-        return users;
+    /**
+     * Set the sorting strategy on the context.
+     * @param selected
+     */
+    public void setSortingStrategy(final SortingStrategy selected) {
+        this.sessionContext.setSortingStrategy(selected);
     }
 
+    /**
+     * Set the sorting strategy for the search bar.
+     * @param s
+     */
+    public void setSortingStrategy(final String s) {
+        sortingSearchBar.setResearch(s);
+        this.sessionContext.setSortingStrategy(sortingSearchBar);
+    }
 
-    /** Post a message.
-     * @param message the message
-     * */
-    public void add(final Message message) {
-        view.addMessage(message);
+    public SortingStrategy getSortingStrategy() {
+        return sessionContext.getSortingStrategy();
+    }
+
+    /**
+     * Set the scoring strategy on the context.
+     * @param selected
+     */
+    public void setScoringStrategy(final ScoringStrategy selected) {
+        this.sessionContext.setScoringStrategy(selected);
+    }
+
+    public ScoringStrategy getScoringStrategy() {
+        return sessionContext.getScoringStrategy();
     }
 }

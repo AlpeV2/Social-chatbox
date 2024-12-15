@@ -1,8 +1,8 @@
 package fr.univ_lyon1.info.m1.microblog;
 
-import fr.univ_lyon1.info.m1.microblog.model.Message;
+import fr.univ_lyon1.info.m1.microblog.controller.AuthentificationController;
 import fr.univ_lyon1.info.m1.microblog.model.Y;
-import fr.univ_lyon1.info.m1.microblog.view.JfxView;
+import fr.univ_lyon1.info.m1.microblog.view.AuthentificationView;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
@@ -12,22 +12,21 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     /**
-     *
-     *
      * With javafx, start() is called when the application is launched.
      */
     @Override
     public void start(final Stage stage) throws Exception {
         final Y y = new Y();
+        //final Controller c = new Controller(y);
+        final AuthentificationController auth = new AuthentificationController(y);
+
         final int width = 600;
         final int height = 600;
-
-        JfxView v = new JfxView(y, stage, width, height);
-        v.addMessage(new Message("Hello"));
-        y.createExampleMessages(v);
-
-        // Second view (uncomment to activate)
-        // new JfxView(y, new Stage(), 400, 400);
+        //JfxView v = new JfxView(y, c, stage, width, height);
+        //JfxView v2 = new JfxView(y, c, new Stage(), width, height);
+        //c.update();
+        AuthentificationView vauth = new AuthentificationView(stage, auth, width, height);
+        //MainView v = new MainView(y, c, stage, width, height);
     }
 
     /**

@@ -7,6 +7,28 @@ import java.util.Set;
  * Piece of data associated to a message for a particular user.
  */
 public class MessageData {
+
+    private String userId;
+    private int messageId;
+
+    /**
+     * Constructor for MessageData.
+     */
+    public MessageData(final int messageId, final String userId,
+                       final boolean isBookm) {
+        this.userId = userId;
+        this.messageId = messageId;
+        this.isBookmarked = isBookm;
+    }
+
+    /**
+     * Constructor for MessageData.
+     */
+    public MessageData(final int messId, final String userId) {
+        this.userId = userId;
+        this.messageId = messId;
+    }
+
     /**
      * Represents the data associated with a message.
      */
@@ -19,7 +41,6 @@ public class MessageData {
 
     /**
      * Represents the words.
-     *
      */
     private Set<String> words = new HashSet<>();
 
@@ -77,28 +98,17 @@ public class MessageData {
         this.isBookmarked = bookmarked;
     }
 
-    /**
-     * Compare two Messages metadata. Suitable for sorting.
-     *
-     * @param rightData the message
-     * @return the result of compare
-     */
-    public int compare(final MessageData rightData) {
-        int scoreLeft = getScore();
-        int scoreRight = rightData.getScore();
-        if (this.isBookmarked() == rightData.isBookmarked()) {
-            if (scoreLeft < scoreRight) {
-                return -1;
-            } else if (scoreLeft == scoreRight) {
-                return 0;
-            } else if (scoreLeft > scoreRight) {
-                return 1;
-            }
-        } else if (this.isBookmarked() && !rightData.isBookmarked()) {
-            return 1;
-        } else {
-            return -1;
-        }
-        throw new AssertionError("Case not covered in comparision");
+
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(final String userId) {
+        this.userId = userId;
+    }
+
+    public int getMessageId() {
+        return messageId;
     }
 }
